@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psychologie oefenen</title>
+<style>
+:root{
+  --bg:#f5f3ee;--surface:#fff;--ink:#1c2230;--muted:#636b7a;--line:#e2dfd6;
+  --accent:#2f5bd3;--accent-ink:#fff;--accent-bg:#e8eefc;
+  --good:#1d8657;--good-bg:#e3f4ec;--bad:#cc4137;--bad-bg:#fbe9e7;--warn:#a86a00;--warn-bg:#fdf1d8;
+  --shadow:0 1px 2px rgba(20,25,40,.06),0 8px 24px rgba(20,25,40,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13151a;--surface:#1d2028;--ink:#eceef3;--muted:#9aa1ae;--line:#2f333d;
+  --accent:#7d9bff;--accent-ink:#0e1430;--accent-bg:#232c48;
+  --good:#4cc38a;--good-bg:#17322a;--bad:#ff7d72;--bad-bg:#3a1f1d;--warn:#f0b54a;--warn-bg:#3a2e15;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#13151a;--surface:#1d2028;--ink:#eceef3;--muted:#9aa1ae;--line:#2f333d;
+  --accent:#7d9bff;--accent-ink:#0e1430;--accent-bg:#232c48;
+  --good:#4cc38a;--good-bg:#17322a;--bad:#ff7d72;--bad-bg:#3a1f1d;--warn:#f0b54a;--warn-bg:#3a2e15;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1{font-size:1.45rem;margin:0;line-height:1.2}
+h2{font-size:1.1rem;margin:22px 0 10px}
+.sub{color:var(--muted);margin:2px 0 0;font-size:.92rem}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.back{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 12px;flex:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+select{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:.95rem}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile .ico{font-size:1.6rem}
+.tile b{font-size:1.08rem}
+.tile .meta{color:var(--muted);font-size:.88rem}
+.tile .prog{margin-top:6px;font-size:.82rem;font-weight:600;color:var(--accent);background:var(--accent-bg);padding:2px 9px;border-radius:999px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.item small{display:block;color:var(--muted)}
+.badge{flex:none;font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--muted)}
+.badge.ok{background:var(--good-bg);color:var(--good)}
+.badge.mid{background:var(--warn-bg);color:var(--warn)}
+.task{background:var(--accent-bg);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:.95rem}
+.msg{min-height:1.5em;font-weight:600;margin:8px 0}
+.msg.bad{color:var(--bad)} .msg.good{color:var(--good)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:10px;border:2px dashed var(--line);border-radius:14px;margin-bottom:14px}
+.card-chip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:var(--shadow);font-size:.95rem;text-align:left;touch-action:manipulation}
+.card-chip.sel{outline:3px solid var(--accent);border-color:var(--accent)}
+.card-chip.wasbad{border-left:4px solid var(--bad)}
+.card-chip.placed{box-shadow:none;background:var(--good-bg);border-color:transparent;cursor:default}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.col{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:10px;min-height:120px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.col h3{margin:0 0 4px;font-size:.98rem}
+.col.armed{border-color:var(--accent);background:var(--accent-bg)}
+.flash-bad{animation:shake .35s;border-color:var(--bad)!important;background:var(--bad-bg)!important}
+.flash-good{animation:pop .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 18px;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.good{background:var(--good);border-color:var(--good);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row.center{justify-content:center}
+/* flashcards */
+.flash{position:relative;width:100%;min-height:230px;border:none;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:28px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.flash .kind{position:absolute;top:12px;left:16px;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.flash .front{font-size:1.6rem;font-weight:700}
+.flash .backside{font-size:1.15rem;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);width:100%}
+.flash .hint{position:absolute;bottom:10px;font-size:.8rem;color:var(--muted)}
+.counter{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:8px 2px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toggle{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.88rem}
+.toggle.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+/* volgorde */
+.seq{display:flex;flex-direction:column;gap:8px;counter-reset:n;margin-bottom:14px;min-height:60px;padding:10px;border:2px solid var(--line);border-radius:14px;background:var(--surface)}
+.seq .card-chip{display:flex;gap:10px;align-items:center;width:100%}
+.seq .card-chip::before{counter-increment:n;content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.seq .card-chip.right{background:var(--good-bg);border-color:var(--good)}
+.seq .card-chip.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.yr{margin-left:auto;font-weight:700;color:var(--muted);font-size:.85rem}
+.empty{color:var(--muted);font-size:.9rem;padding:6px}
+/* verbinden */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .side{display:flex;flex-direction:column;gap:8px}
+.match .card-chip{width:100%;min-height:52px}
+.match .card-chip.done{background:var(--good-bg);border-color:transparent;box-shadow:none;color:var(--good);cursor:default}
+/* meerkeuze */
+.q{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+.q .vraag{font-size:1.15rem;font-weight:650;margin-bottom:14px}
+.ans{display:flex;flex-direction:column;gap:8px}
+.ans button{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px}
+.ans button.right{border-color:var(--good);background:var(--good-bg)}
+.ans button.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.ans button.picked{border-color:var(--accent);background:var(--accent-bg)}
+.uitleg{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--warn-bg);font-size:.95rem}
+.bar-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 14px}
+.bar-prog i{display:block;height:100%;background:var(--accent);border-radius:6px}
+/* gatentekst */
+.gtext{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:18px;line-height:2.3;font-size:1.05rem}
+.gap{display:inline-block;min-width:96px;border:none;border-bottom:2px solid var(--muted);background:var(--accent-bg);border-radius:6px 6px 0 0;padding:0 8px;line-height:1.7;margin:0 2px;color:var(--ink)}
+.gap.sel{outline:3px solid var(--accent)}
+.gap.right{background:var(--good-bg);border-color:var(--good)}
+.gap.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bank .card-chip.used{opacity:.3;cursor:default}
+/* resultaat */
+.result{text-align:center;padding:10px 0}
+.score{font-size:3.4rem;font-weight:800;margin:6px 0}
+.score.ok{color:var(--good)} .score.mid{color:var(--warn)} .score.low{color:var(--bad)}
+.review{text-align:left;margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.review div{background:var(--surface);border-left:4px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:.93rem}
+.review b{color:var(--good)}
+footer{margin-top:34px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer button{background:none;border:none;color:var(--muted);text-decoration:underline;padding:0}
+footer .links{display:flex;gap:16px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:14px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px}
+.seg button{border:0;background:none;border-radius:10px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.seg button b{font-size:1rem}
+.seg button small{font-size:.68rem;color:var(--muted);text-align:center}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.seg button.on small{color:var(--accent-ink);opacity:.85}
+.hchap{margin:16px 0 2px;font-size:.95rem;color:var(--accent)}
+.tlist .hchap:first-child{margin-top:0}
+/* overzicht */
+.box{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
+.box h2{margin:0 0 10px}
+.ktiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ktile{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+.ktile .k{font-size:.8rem;color:var(--muted)}
+.ktile .v{font-size:1.15rem;font-weight:700;white-space:nowrap}
+.ktile .s{font-size:.75rem;color:var(--muted)}
+.read{font-size:.9rem;min-height:1.4em;margin:14px 0 6px}
+.plot{position:relative;padding-top:16px}
+.ytop{position:absolute;right:0;top:0;font-size:.7rem;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px;border-bottom:1px solid var(--line);border-top:1px dashed var(--line)}
+.bars .b{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;background:none;border:0;padding:0}
+.bars .b i{display:block;width:100%;max-width:20px;background:var(--accent);opacity:.7;border-radius:4px 4px 0 0}
+.bars .b.zero i{background:var(--line);opacity:1}
+.bars .b.sel i{opacity:1}
+.days{display:flex;gap:3px;margin-top:4px}
+.days span{flex:1;text-align:center;font-size:.7rem;color:var(--muted)}
+.days .today{color:var(--ink);font-weight:700}
+.note{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.note.center{text-align:center}
+.tlist,.rlist,.hard{list-style:none;margin:0;padding:0}
+.tlist li,.rlist li,.hard li{padding:10px 0;border-top:1px solid var(--line)}
+.tlist li:first-child,.rlist li:first-child,.hard li:first-child{border-top:0}
+.t1,.r1{display:flex;justify-content:space-between;gap:10px}
+.r1 span{color:var(--muted);font-size:.88rem;white-space:nowrap}
+.r2{font-size:.9rem;color:var(--muted)}
+.r3{margin-top:3px}
+.t2{font-size:.88rem;color:var(--muted);margin-top:4px}
+.track{height:7px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--good);border-radius:7px}
+.hard li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.hl{display:block;font-size:.93rem}
+.hj{display:block;font-size:.88rem;color:var(--good);font-weight:600}
+.x{flex:none;text-align:right;font-weight:700;color:var(--bad);font-size:.9rem}
+.x small{display:block;color:var(--muted);font-weight:500;font-size:.75rem}
+@media (max-width:480px){
+  h1{font-size:1.25rem}
+  .match{gap:6px}.match .card-chip{font-size:.86rem;padding:8px}
+  .flash .front{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =====================================================================
+   INHOUD – per hoofdstuk één object. Nieuwe hoofdstukken: voeg een
+   object toe aan HOOFDSTUKKEN met dezelfde velden.
+   les: "l1" / "l2" / "l3" = één les, "mix" = over het hele hoofdstuk
+   ===================================================================== */
+const HOOFDSTUKKEN = [
+{
+id:"p1",
+titel:"P1 – Observeren en waarnemen",
+lessen:[
+  {id:"l1", kort:"Waarnemen"},
+  {id:"l2", kort:"Beïnvloedende factoren"},
+  {id:"l3", kort:"Observeren en rapporteren"}
+],
+kaarten:[
+ ["l1","begrip","waarnemen","het opnemen van prikkels uit de omgeving met je zintuigen; niet opzettelijk, niet doelgericht"],
+ ["l1","begrip","prikkel","een signaal uit de omgeving of uit je lichaam"],
+ ["l1","begrip","externe prikkel","prikkel van buitenaf (bv. fel licht, de geur van koffie)"],
+ ["l1","begrip","interne prikkel","prikkel van binnenuit, in je lichaam (bv. honger, hoofdpijn)"],
+ ["l1","begrip","gewaarwording","fase 1: prikkels opnemen via je zintuigen en zenuwbanen; objectief"],
+ ["l1","begrip","waarneming (fase 2)","fase 2: de hersenen selecteren en interpreteren de prikkels; subjectief"],
+ ["l1","begrip","reactie (fase 3)","fase 3: je reageert op de prikkel; hangt af van de betekenis en van je omgeving"],
+ ["l1","begrip","selecteren","prikkels kiezen op basis van je aandacht, interesses en behoeften"],
+ ["l1","begrip","interpreteren","een mogelijke betekenis geven aan waarnemings- of observatiegegevens"],
+ ["l1","begrip","objectief","een feit, zonder oordeel"],
+ ["l1","begrip","subjectief","een mening, persoonlijk gekleurd"],
+ ["l1","begrip","observeren","bewust en gericht opnemen wat je waarneemt; met een doel, objectief"],
+ ["l2","begrip","interne factoren","beïnvloedende factoren bij de waarnemer zelf"],
+ ["l2","begrip","externe factoren","beïnvloedende factoren in wat je waarneemt"],
+ ["l2","begrip","lichamelijke factoren","bv. slaaptekort, koorts, medicatie, drugs en alcohol, zuurstoftekort, epilepsie"],
+ ["l2","begrip","aandacht","iets valt op omdat het opvallend is, je er behoefte aan hebt, het je interesseert, gevoelens oproept of aan vroegere ervaringen doet denken"],
+ ["l2","begrip","voorkennis","wat je al weet, kleurt je waarneming: je bent vooringenomen"],
+ ["l2","begrip","emotionele instelling","je humeur kleurt wat je waarneemt"],
+ ["l2","begrip","zelfbeeld","met een positief zelfbeeld zie je je omgeving positiever"],
+ ["l2","begrip","weneffect","een prikkel die je heel vaak krijgt, merk je na een tijd niet meer op"],
+ ["l2","begrip","irritatie-effect","een opvallende of aanhoudende prikkel wekt ergernis op"],
+ ["l2","begrip","halo-effect","een positieve indruk zorgt dat je ook andere kenmerken positief interpreteert"],
+ ["l2","begrip","horn-effect","een negatieve indruk zorgt dat je ook andere kenmerken negatief interpreteert"],
+ ["l2","begrip","verwachtingspatroon","wat je verwacht te zien, bepaalt wat je opmerkt"],
+ ["l2","begrip","figuur – voorgrond/achtergrond","één ding valt zo op dat de rest naar de achtergrond verdwijnt"],
+ ["l2","begrip","bewegende en stilstaande figuren","beweging trekt sneller je aandacht dan iets wat stilstaat"],
+ ["l2","begrip","contrast","iets komt anders over door zijn omgeving"],
+ ["l2","begrip","camouflage","iets gaat op in de achtergrond en valt minder op"],
+ ["l3","begrip","doelgericht (criterium)","vooraf bepalen wat je wilt observeren of bereiken"],
+ ["l3","begrip","objectief (criterium)","je houdt je aan de feiten, niet aan je gevoelens en gedachten"],
+ ["l3","begrip","valide (criterium)","je observeert wat vooraf afgesproken was; komt overeen met de werkelijkheid"],
+ ["l3","begrip","betrouwbaar (criterium)","je volgt de afgesproken methode; verschillende observatoren komen tot hetzelfde"],
+ ["l3","begrip","Hawthorne-effect","mensen gedragen zich anders als ze weten dat ze geobserveerd worden (observator-effect)"],
+ ["l3","begrip","open observatie","spontaan, niet-gestructureerd: de inhoud ligt niet vast, je wilt een algemeen beeld"],
+ ["l3","begrip","gesloten observatie","gestructureerd: de inhoud ligt vast, je werkt met een schema"],
+ ["l3","begrip","participerende observatie","de observator is zelf betrokken in de situatie"],
+ ["l3","begrip","niet-participerende observatie","de observator maakt geen deel uit van de situatie"],
+ ["l3","begrip","beschrijvende observatie","alles wat je ziet, beschrijf je (een soort verslag)"],
+ ["l3","begrip","telmethode (turven)","een streepje telkens een welomschreven gedrag voorkomt in een bepaalde periode"],
+ ["l3","begrip","beoordelingsschaal","gedragsomschrijvingen met waardeoordelen in cijfers (aankruis- of vragenlijst)"],
+ ["l3","begrip","registreren","vastleggen wat je geobserveerd hebt"],
+ ["l3","begrip","pen-en-papiermethode","je schrijft op wat je observeert en kunt het later herlezen"],
+ ["l3","begrip","video of digitale beelddragers","je neemt op wat je observeert en kunt het later herbekijken"],
+ ["l3","begrip","rapporteren","iets berichten, melden of verslag uitbrengen"],
+ ["l3","begrip","mondeling rapporteren","de snelste manier: de ander kan meteen reageren en feedback geven"],
+ ["l3","begrip","schriftelijk rapporteren","verslag op papier of digitaal, ook vaak gebruikt in zorg en onderwijs"]
+],
+sorteer:[
+ {id:"p1-s-l1-prikkel",les:"l1",titel:"Interne of externe prikkel?",opdracht:"Uit de casus van Lisa: komt de prikkel van buitenaf of uit haar lichaam?",
+  kolommen:["Externe prikkel","Interne prikkel"],
+  items:[["Fel licht door het raam",0],["De wekker gaat luid af",0],["De geur van versgezette koffie",0],["De koude wind op haar gezicht",0],["Het lawaai van het verkeer",0],["De sterke parfum van de leerkracht",0],["Honger en een knorrende maag",1],["Een lichte hoofdpijn",1],["Dorst",1],["Zijsteek",1],["Angst en stress voor de toets",1]]},
+ {id:"p1-s-l1-objsubj",les:"l1",titel:"Objectief of subjectief?",opdracht:"Is het een feit (objectief) of een mening (subjectief)?",
+  kolommen:["Objectief (feit)","Subjectief (mening)"],
+  items:[["Fien ziet haar mama de oprit oprijden.",0],["Ik zie op de weegschaal dat ik 53 kg weeg.",0],["Ik hoor iemand praten op straat.",0],["Er is een grote boom met groene bladeren.",0],["Wow, dat is echt een knappe gast!",1],["‘Dat meisje is een betweter,’ zegt Jules.",1],["Ik ruik een heerlijke geur uit de keuken.",1],["Het is een mooie boom.",1]]},
+ {id:"p1-s-l1-waarobs",les:"l1",titel:"Waarnemen of observeren?",opdracht:"Hoort het kenmerk of voorbeeld bij waarnemen of bij observeren?",
+  kolommen:["Waarnemen","Observeren"],
+  items:[["Geen doel",0],["Niet opzettelijk",0],["Subjectief",0],["Tijdens het studeren naar buiten staren en een vrouw met een hond zien",0],["Een duidelijk doel",1],["Bewust, met opzet",1],["Objectief",1],["Stagiair Fien gaat kijken hoe goed de kleuters al kunnen knippen",1]]},
+ {id:"p1-s-l2-intext",les:"l2",titel:"Intern of extern?",opdracht:"Ligt de invloed bij de waarnemer (intern) of bij wat je waarneemt (extern)?",
+  kolommen:["Intern (de waarnemer)","Extern (wat je waarneemt)"],
+  items:[["Na drie uur slaap merkt Yara niet dat een kind stiller is",0],["Amir had net ruzie en denkt dat iedereen boos op hem is",0],["Je hoort de trein niet meer na jaren naast de spoorlijn",0],["Een sympathieke leerling vergeet zijn materiaal: ‘een vergissing’",0],["Je hebt hoge koorts en merkt minder details op",0],["Eén kind springt rond, de rustige kinderen vallen niet op",1],["Op een stil speelplein begint één kind te rennen",1],["Lina lijkt spraakzaam in een stille klas en rustig bij uitbundige vrienden",1],["Een kind in boskleuren valt nauwelijks op tijdens een bosspel",1],["In een groep in het zwart valt één felgekleurde jas op",1]]},
+ {id:"p1-s-l2-intern",les:"l2",titel:"Welke interne factor?",opdracht:"Welk effect herken je?",
+  kolommen:["Weneffect","Irritatie-effect","Halo-effect","Horn-effect"],
+  items:[["Je hoort het lawaai van de drukke straat bijna niet meer",0],["Je merkt de kookgeur niet meer op",0],["Je weet niet welke tekening op de graffitimuur staat",0],["De putgeur in de badkamer wordt zo vervelend dat je een loodgieter belt",1],["Je computer draait zo luid dat je het na een paar uur beu bent",1],["Het getik van een klok tijdens het studeren",1],["Je lief wordt beschuldigd van stelen: ‘een misverstand’",2],["Je vergeeft de leerkracht die je graag hebt snel een foutje",2],["Je verdenkt je slordige buurman van je kapotte bloempot",3],["Fien verwacht niets van de presentatie van de luidruchtige Stijn",3]]},
+ {id:"p1-s-l2-extern",les:"l2",titel:"Welke externe factor?",opdracht:"Welke externe factor herken je?",
+  kolommen:["Figuur – achtergrond","Beweging","Contrast","Camouflage"],
+  items:[["Kasper is zo schuchter dat niemand merkt dat hij grappig is",0],["De grote neus van je nonkel leidt je af",0],["Reclamepanelen in een stadion die veranderen",1],["Een racewagen valt op in het stadion",1],["Een grijs voorwerp lijkt donkergrijs op wit, lichtgrijs op zwart",2],["Marion lijkt sociaal in de stille klas, stil bij haar voetbalvriendinnen",2],["Met make-up een dikke neus smaller laten lijken",3],["Een zwakke eigenschap verbergen door uit te blinken in een sterke",3]]},
+ {id:"p1-s-l2-aandacht",les:"l2",titel:"Waarom trekt het je aandacht?",opdracht:"Waarom valt het je op?",
+  kolommen:["Het is opvallend","Behoefte","Gevoelens","Vroegere ervaring"],
+  items:[["Je hoort de sirenes van de ambulance",0],["Een rode kleur valt meer op dan een pastelkleur",0],["Met honger op de markt trekt al het eten je aandacht",1],["Je moet dringend naar het toilet en ziet meteen het bordje",1],["Je hoort stilletjes het liedje van de begrafenis van je broer",2],["Het is net uit met je lief en je ziet overal koppeltjes",2],["Je ziet samosa’s en denkt aan je reis naar Tanzania",3],["Je eerste auto was een Polo: die herken je van ver",3]]},
+ {id:"p1-s-l3-criteria",les:"l3",titel:"Welk criterium?",opdracht:"Welk criterium van een goede observatie wordt geïllustreerd?",
+  kolommen:["Doelgericht","Objectief","Valide","Betrouwbaar"],
+  items:[["Ik wil de grove motoriek van een baby observeren",0],["Je wilt weten hoe goed de fijne motoriek van drie peuters is",0],["De baby schommelt van links naar rechts en draait via zijn rechterzij op zijn rug",1],["Niet ‘een mooie boom’ maar ‘een grote boom met groene bladeren’",1],["Ouderen een maand lang op verschillende momenten observeren",2],["Hyperactief gedrag thuis én op school observeren",2],["Mijn collega en ik volgen de afgesproken methode en komen tot dezelfde resultaten",3],["Je houdt je aan de afgesproken methode en werkwijze",3]]},
+ {id:"p1-s-l3-opengesl",les:"l3",titel:"Open of gesloten?",opdracht:"Is het een open of een gesloten observatie?",
+  kolommen:["Open","Gesloten"],
+  items:[["Het gedrag van 3MW observeren op vrijdagnamiddag",0],["Een leerkracht kijkt naar een algemeen beeld van een jongere",0],["Anila noteert alles wat ze ziet bij mensen in het park",0],["Hoe vaak krijgen de leerlingen een opmerking tijdens een lesuur?",1],["Een stagiaire vult een duidelijk schema in waarop staat waarop ze moet letten",1],["Je werkt met vooraf opgestelde vragen",1]]},
+ {id:"p1-s-l3-partic",les:"l3",titel:"Participerend of niet?",opdracht:"Is de observator zelf betrokken (participerend) of niet?",
+  kolommen:["Participerend","Niet-participerend"],
+  items:[["Kleuters observeren terwijl je met hen speelt",0],["De L.O.-leraar let op samenwerking terwijl hij meespeelt",0],["Een leerkracht observeert een jongere terwijl hij lesgeeft",0],["Kinderen observeren terwijl je aan de kant van de speelplaats staat",1],["Peuters observeren via een one-way mirror",1],["Een stagiaire zit achteraan in de klas met een schema",1],["Anila op een bankje in het park",1]]},
+ {id:"p1-s-l3-techniek",les:"l3",titel:"Welke observatietechniek?",opdracht:"Bij welke techniek hoort het?",
+  kolommen:["Beschrijvende observatie","Telmethode (turven)","Beoordelingsschaal"],
+  items:[["Een soort opstel of verslag",0],["Je krijgt een goed zicht op het geheel",0],["Neemt veel tijd in beslag",0],["Past bij een open observatie",0],["Een streepje telkens het gedrag voorkomt",1],["Je wilt weten hoe vaak een gedrag voorkomt",1],["Waardeoordelen in de vorm van cijfers",2],["Een aankruis- of vragenlijst",2],["Je weet vooraf goed op welk gedrag je gaat letten",2]]},
+ {id:"p1-s-l3-regrap",les:"l3",titel:"Registreren of rapporteren?",opdracht:"Gaat het over registreren (vastleggen) of rapporteren (aan anderen meedelen)?",
+  kolommen:["Registreren","Rapporteren"],
+  items:[["Pen-en-papiermethode",0],["Video of digitale beelddragers",0],["Je notities later herlezen",0],["Vastleggen wat je geobserveerd hebt",0],["Mondeling, bv. tijdens een teamvergadering",1],["Schriftelijk verslag",1],["Verslag uitbrengen aan anderen",1],["Geen vaktaal gebruiken voor familie",1]]}
+],
+volgorde:[
+ {id:"p1-v-licht",les:"l1",titel:"Het oranje licht",opdracht:"Zet de fasen van het waarnemingsproces in de juiste volgorde.",
+  items:["Je ziet een oranje licht","Je denkt: ‘ik mag nog net doorrijden’","Je rijdt door"],
+  jaren:["gewaarwording","waarneming","reactie"]},
+ {id:"p1-v-finn",les:"l1",titel:"Finn tijdens het fruitmoment",opdracht:"Zet de zinnen in de juiste volgorde van het waarnemingsproces.",
+  items:["Je hoort plotseling een luid, reutelend hoestgeluid","Je beseft: ‘Finn heeft zich verslikt in een stukje appel!’","Je stapt op Finn af en klopt tussen zijn schouderbladen"],
+  jaren:["gewaarwording","waarneming","reactie"]},
+ {id:"p1-v-mila",les:"l1",titel:"De namiddagshift bij de baby’s",opdracht:"Zet de zinnen in de juiste volgorde van het waarnemingsproces.",
+  items:["Je neus vangt een enorm scherpe, zure geur op","Je herkent een stoelgangluier: Mila heeft rond dit uur altijd een volle luier","Je neemt Mila op en pakt een schone luier"],
+  jaren:["gewaarwording","waarneming","reactie"]},
+ {id:"p1-v-proces",les:"mix",titel:"Van waarnemen tot rapporteren",opdracht:"Zet de stappen in de juiste volgorde.",
+  items:["Een doel bepalen","Observeren","Registreren (vastleggen)","Rapporteren (aan anderen meedelen)"]}
+],
+verbind:[
+ {id:"p1-c-l1-fasen",les:"l1",titel:"De drie fasen",opdracht:"Verbind elke fase met de juiste uitleg.",
+  paren:[["gewaarwording","prikkels opnemen via de zintuigen"],["waarneming","selecteren en interpreteren"],["reactie","reageren op de prikkel"]]},
+ {id:"p1-c-l2-psy",les:"l2",titel:"Psychologische factoren",opdracht:"Verbind elke factor met de juiste uitleg.",
+  paren:[["voorkennis","wat je al weet, kleurt je waarneming"],["emotionele instelling","je humeur kleurt wat je ziet"],["zelfbeeld","positief zelfbeeld, positievere waarneming"],["weneffect","je merkt een vaste prikkel niet meer op"],["irritatie-effect","een prikkel wekt ergernis op"],["halo-effect","positieve bril"],["horn-effect","negatieve bril"]]},
+ {id:"p1-c-l2-voorbeeld",les:"l2",titel:"Voorbeelden van factoren",opdracht:"Verbind het voorbeeld met de juiste factor.",
+  paren:[["Steffy is triest en hoort alleen trieste liedjes","emotionele instelling"],["Lotte denkt negatief over zichzelf en voelt dat iedereen haar uitlacht","zelfbeeld"],["Na een auto-ongeluk schrikt Frederiek van elke knal","voorkennis"],["Een mug zoemt als je wil slapen","irritatie-effect"],["Je merkt de graffitimuur niet meer op","weneffect"]]},
+ {id:"p1-c-l3-criteria",les:"l3",titel:"De vier criteria",opdracht:"Verbind elk criterium met de juiste uitleg.",
+  paren:[["doelgericht","vooraf bepalen wat je observeert"],["objectief","feiten, geen gevoelens of gedachten"],["valide","observeren wat afgesproken was"],["betrouwbaar","de afgesproken methode volgen"]]},
+ {id:"p1-c-l3-soorten",les:"l3",titel:"Soorten en technieken",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["open observatie","inhoud ligt niet vast, algemeen beeld"],["gesloten observatie","inhoud ligt vast, met een schema"],["participerend","observator doet mee"],["niet-participerend","observator staat erbuiten"],["turven","streepje per keer dat gedrag voorkomt"],["beoordelingsschaal","waardeoordelen in cijfers"],["beschrijvende observatie","alles beschrijven wat je ziet"]]},
+ {id:"p1-c-l3-rapport",les:"l3",titel:"Goed rapporteren",opdracht:"Verbind elke regel met de juiste uitleg.",
+  paren:[["doelgroep","geen vaktaal voor familie"],["nauwkeurig","feiten in getallen uitdrukken"],["objectief","feiten, geen interpretaties"],["volledig","geen observaties weglaten"]]}
+],
+mc:[
+ ["l1","Wat is waarnemen?",["Prikkels uit de omgeving opnemen met je zintuigen","Bewust en doelgericht kijken met een schema","Een verslag schrijven","Gedrag turven"],0,"Waarnemen gebeurt niet opzettelijk en niet doelgericht."],
+ ["l1","Is honger een interne of een externe prikkel?",["Intern","Extern"],0,"Een interne prikkel ontstaat in je eigen lichaam."],
+ ["l1","Welke fase van het waarnemingsproces is objectief?",["De gewaarwording","De waarneming","De reactie"],0,"In de waarneming (fase 2) selecteer en interpreteer je: dat is subjectief."],
+ ["l1","Wat gebeurt er in fase 2, de waarneming?",["De hersenen selecteren en interpreteren de prikkels","De zintuigen nemen prikkels op","Je reageert op de prikkel","Je schrijft een verslag"],0,"Daarom is waarnemen subjectief."],
+ ["l1","Je stopt toch aan het oranje licht omdat er een politiewagen achter je staat. Wat beïnvloedt je reactie?",["De omgeving","De gewaarwording","Je voorkennis over oranje licht"],0,"De reactie hangt af van de betekenis die je gaf én van je omgeving."],
+ ["l1","Waarop baseren je hersenen de selectie van prikkels?",["Aandacht, interesses en behoeften","Alleen op geluid","Op toeval","Op wat de leerkracht zegt"],0,"Je kunt niet alle prikkels verwerken."],
+ ["l1","‘Ik ruik een heerlijke geur uit de keuken’ is objectief.",["Waar","Niet waar"],1,"‘Heerlijk’ is een mening: dat is subjectief."],
+ ["l1","Welke uitspraak past bij observeren?",["Je hebt een duidelijk doel en werkt objectief","Je kijkt zonder doel rond","Je oordeelt meteen","Het gebeurt per ongeluk"],0,"Observeren is bewust, doelgericht en objectief."],
+ ["l1","Twee mensen roepen luid tegen elkaar. Waarom mag je niet meteen besluiten dat ze ruzie hebben?",["Gedrag krijgt pas betekenis binnen een context: misschien is iemand slechthorend","Omdat roepen altijd vriendelijk is","Omdat je geen schema hebt","Omdat het een externe prikkel is"],0,"Observeer neutraal en oordeel niet meteen."],
+ ["l2","Je hebt heel weinig geslapen en merkt minder op. Welke soort factor is dat?",["Een lichamelijke (fysiologische) factor","Een externe factor","Het halo-effect","Contrast"],0,"Het is een interne factor: hij zit bij de waarnemer."],
+ ["l2","Wat is het halo-effect?",["Een positieve indruk zorgt dat je ook andere kenmerken positief ziet","Een negatieve indruk zorgt dat je alles negatief ziet","Je merkt een prikkel niet meer op","Beweging valt op"],0,"Halo = positieve bril, horn = negatieve bril."],
+ ["l2","Je slordige buurman wordt meteen verdacht van je kapotte bloempot. Welk effect?",["Horn-effect","Halo-effect","Weneffect","Contrast"],0,"Een negatieve indruk kleurt de rest negatief."],
+ ["l2","Je woont al jaren naast een spoorlijn en hoort de treinen nauwelijks nog. Welk effect?",["Weneffect","Irritatie-effect","Camouflage","Halo-effect"],0,"Een prikkel die je vaak krijgt, merk je na een tijd niet meer op."],
+ ["l2","Welke factor is extern?",["Contrast","Voorkennis","Zelfbeeld","Emotionele instelling"],0,"Externe factoren zitten in wat je waarneemt."],
+ ["l2","Een kind rent plots op een stil speelplein en je kijkt meteen naar dat kind. Welke factor?",["Bewegende en stilstaande figuren","Camouflage","Weneffect","Zelfbeeld"],0,"Beweging trekt sneller de aandacht."],
+ ["l2","Kasper is zo schuchter dat niemand merkt dat hij grappig is. Welke factor?",["Figuur – voorgrond/achtergrond","Contrast","Halo-effect","Irritatie-effect"],0,"Eén eigenschap komt op de voorgrond, de rest verdwijnt naar de achtergrond."],
+ ["l2","Sandrine weet dat Elke hooikoorts heeft en denkt dus niet dat ze huilt om haar lief. Welke factor speelt mee?",["Voorkennis","Camouflage","Contrast","Weneffect"],0,"Wat je al weet, bepaalt hoe je iets waarneemt."],
+ ["l2","Waarom moet een observator de beïnvloedende factoren kennen?",["Zo kan hij zo objectief mogelijk observeren en feiten beschrijven in plaats van te oordelen","Om sneller te kunnen turven","Om meer prikkels te krijgen","Omdat het verplicht is in een verslag"],0,"De factoren bepalen wat je opmerkt, selecteert en interpreteert."],
+ ["l3","Welke 4 criteria heeft een goede observatie volgens de examenwijzer?",["Doelgericht, objectief, valide, betrouwbaar","Snel, kort, mooi, duidelijk","Open, gesloten, participerend, niet-participerend","Beschrijvend, turven, schaal, video"],0,"De andere rijtjes zijn de soorten en de technieken."],
+ ["l3","Wanneer is een observatie valide?",["Als je observeert wat vooraf afgesproken was","Als ze heel kort duurt","Als ze subjectief is","Als niemand anders meekijkt"],0,"Observeer lang genoeg en in verschillende situaties."],
+ ["l3","Twee collega’s volgen de afgesproken methode en komen tot dezelfde resultaten. Welk criterium?",["Betrouwbaar","Doelgericht","Valide","Objectief"],0,"Betrouwbaar = de afgesproken methode volgen."],
+ ["l3","Wat is het Hawthorne-effect?",["Mensen gedragen zich anders als ze weten dat ze geobserveerd worden","Je merkt een vaste prikkel niet meer op","Een positieve indruk kleurt alles positief","Een observatie zonder doel"],0,"Je verhelpt het door onopvallend te observeren."],
+ ["l3","Hoe kun je het observator-effect verhelpen?",["Onopvallend observeren, bv. via een one-way mirror of video","Heel opvallend noteren","Iedereen vooraf waarschuwen","Alleen kort observeren"],0,"Ook participerend observeren helpt."],
+ ["l3","Bij een gesloten observatie …",["ligt de inhoud volledig vast en werk je met een schema","wil je een algemeen beeld","doe je zelf mee","noteer je niets"],0,"Bij een open observatie ligt de inhoud niet vast."],
+ ["l3","Je speelt mee met de kleuters en noteert achteraf wat je zag. Welke soort observatie?",["Participerend","Niet-participerend"],0,"Je bent zelf betrokken in de situatie."],
+ ["l3","Wat is een nadeel van de beschrijvende observatie?",["Ze neemt veel tijd in beslag en is vrij subjectief","Je verliest het zicht op het geheel","Ze is te objectief","Je kunt alleen tellen"],0,"Het voordeel: een goed zicht op het geheel."],
+ ["l3","Welke techniek kies je als je wilt weten hoe vaak een kind het snoepje aanraakt?",["De telmethode (turven)","De beschrijvende observatie","Een video zonder doel"],0,"Turven = een streepje telkens het gedrag voorkomt."],
+ ["l3","Wat is een nadeel van turven en beoordelingsschalen?",["Het zicht op het geheel gaat verloren","Ze nemen veel tijd","Ze zijn subjectief","Ze zijn moeilijk"],0,"Ze zijn wel snel, eenvoudig en objectief."],
+ ["l3","Wat is het verschil tussen registreren en rapporteren?",["Registreren = vastleggen, rapporteren = aan anderen meedelen","Er is geen verschil","Registreren = mondeling, rapporteren = schriftelijk","Rapporteren = turven"],0,"Registreren met pen en papier of video, rapporteren mondeling of schriftelijk."],
+ ["l3","Waarom is mondeling rapporteren de snelste manier?",["De ander kan meteen reageren en feedback geven","Omdat je niets hoeft op te schrijven","Omdat het altijd afgesproken is","Omdat het objectiever is"],0,"Het is de vaakst gebruikte manier in zorg en onderwijs."],
+ ["l3","‘Het kind leek zich niet lekker te voelen’ is een objectieve rapportage.",["Waar","Niet waar"],1,"Dat is een interpretatie. Rapporteer feiten."],
+ ["l3","Waarom is ‘Liam was vandaag weer vervelend’ geen objectieve observatie?",["‘Vervelend’ is een oordeel en ‘weer’ wijst op een verwachting","Omdat de zin te kort is","Omdat Liam geen kind is","Omdat er geen getal in staat"],0,"Beter: ‘Tijdens de groepsactiviteit van tien minuten stond Liam twee keer recht.’"]
+],
+gaten:[
+ {id:"p1-g-l1",les:"l1",titel:"Het waarnemingsproces",
+  tekst:"Waarnemen is het opnemen van {prikkels} met je zintuigen. Het waarnemingsproces heeft drie fasen. Eerst is er de {gewaarwording}: die is {objectief}. Daarna komt de {waarneming}: je hersenen {selecteren} en {interpreteren} de prikkels. Dat is {subjectief}. Tot slot volgt de {reactie}.",
+  extra:["turven","valide","doelgericht"]},
+ {id:"p1-g-l2",les:"l2",titel:"Beïnvloedende factoren",
+  tekst:"Factoren bij de waarnemer heten {interne} factoren, factoren in wat je waarneemt heten {externe} factoren. Een prikkel die je heel vaak krijgt, merk je niet meer op: dat is het {weneffect}. Een positieve indruk die alles positief kleurt, is het {halo}-effect. Een negatieve bril is het {horn}-effect. Iets wat beweegt, valt sneller op dan iets wat stilstaat. Een voorwerp lijkt anders door zijn omgeving: dat is {contrast}. Iets wat opgaat in de achtergrond, heet {camouflage}.",
+  extra:["registreren","participerend","valide"]},
+ {id:"p1-g-l3",les:"l3",titel:"Goed observeren",
+  tekst:"Een goede observatie is {doelgericht}, {objectief}, {valide} en {betrouwbaar}. Bij een {open} observatie ligt de inhoud niet vast, bij een {gesloten} observatie wel. Doet de observator zelf mee, dan is het een {participerende} observatie. Wie wil weten hoe vaak iets gebeurt, gebruikt de telmethode of {turven}. Vastleggen heet {registreren}.",
+  extra:["subjectief","halo","contrast"]}
+]
+},
+{
+id:"p2",
+titel:"P2 – De mens in ontwikkeling",
+lessen:[
+  {id:"l1", kort:"Levensloop en fasen"},
+  {id:"l2", kort:"Domeinen"},
+  {id:"l3", kort:"Schema en vaktermen"}
+],
+kaarten:[
+ ["l1","begrip","levenslooppsychologie","onderzoekt hoe mensen veranderen tijdens het hele leven, van geboorte tot dood"],
+ ["l1","begrip","progressie","een vaardigheid of functie gaat vooruit (bv. een oudere leert videobellen)"],
+ ["l1","begrip","regressie","een vaardigheid of functie gaat achteruit (bv. minder goed horen)"],
+ ["l1","begrip","levensfase","een periode in het leven met typische veranderingen; de leeftijden zijn richtlijnen"],
+ ["l1","begrip","ontwikkelingstaak","iets wat je in een levensfase leert om je verder te ontwikkelen; géén examen"],
+ ["l1","begrip","pasgeborene","0 tot 4 weken"],
+ ["l1","begrip","babyfase","4 weken tot 1 jaar en 6 maanden"],
+ ["l1","begrip","peuterfase","1 jaar en 6 maanden tot 3 jaar"],
+ ["l1","begrip","kleuterfase","3 tot 6 jaar"],
+ ["l1","begrip","schoolkindfase","6 tot 12 jaar"],
+ ["l1","begrip","adolescentiefase","12 tot 18 jaar"],
+ ["l1","begrip","volwassenheid","18 tot 60 jaar (vroeg, midden, laat)"],
+ ["l1","begrip","ouderdom","vanaf 60 jaar"],
+ ["l1","begrip","prenatale fase","vóór de geboorte"],
+ ["l2","begrip","ontwikkelingsdomein","een deel van de menselijke ontwikkeling: fysiek, cognitief of socio-emotioneel"],
+ ["l2","begrip","fysieke ontwikkeling","je lichaam en wat je ermee kunt doen: lichamelijk, motorisch, sensorisch"],
+ ["l2","begrip","cognitieve ontwikkeling","denken, leren, onthouden, begrijpen en taal: denken, taal, persoonlijkheid"],
+ ["l2","begrip","socio-emotionele ontwikkeling","gevoelens en omgaan met anderen: sociaal, emotioneel"],
+ ["l2","begrip","hechting","een hechte band met een vertrouwde verzorger"],
+ ["l3","begrip","objectpermanentie","weten dat iets blijft bestaan als je het niet meer ziet · cognitief (denken) · baby"],
+ ["l3","begrip","abstract denken","nadenken over wat je niet kunt zien of vastpakken, zoals vrijheid · cognitief (denken) · jongere"],
+ ["l3","begrip","dementie","ziekte met problemen met geheugen en denken (niet elke oudere) · cognitief (denken) · oudere"],
+ ["l3","begrip","afasie","moeite met spreken of taal begrijpen door hersenschade · cognitief (taal) · oudere"],
+ ["l3","begrip","egocentrisch","de wereld vooral vanuit je eigen standpunt bekijken (≠ egoïstisch) · cognitief (persoonlijkheid) · baby"],
+ ["l3","begrip","empathie","begrijpen of aanvoelen wat iemand anders voelt · cognitief (persoonlijkheid) · kleuter"],
+ ["l3","begrip","eenkennigheid","veilig bij bekenden, bang voor onbekenden · socio-emotioneel (sociaal) · baby, rond 8 maanden"],
+ ["l3","begrip","parallelspel","naast elkaar spelen, nog niet echt samen · socio-emotioneel (sociaal) · peuter"],
+ ["l3","begrip","identiteitscrisis","periode waarin iemand zoekt naar wie die is · socio-emotioneel (emotioneel) · jongere"],
+ ["l3","begrip","midlifecrisis","periode waarin iemand twijfelt over het eigen leven · socio-emotioneel (emotioneel) · volwassene"],
+ ["l3","begrip","peuterpuberteit","veel zelf willen doen en vaak nee zeggen · cognitief (persoonlijkheid) · peuter"],
+ ["l3","begrip","koppigheidsfase","socio-emotioneel (emotioneel) · peuter"],
+ ["l3","begrip","sociale glimlach","socio-emotioneel (emotioneel) · baby"],
+ ["l3","begrip","prepuberteit","de eerste veranderingen van het lichaam vóór de puberteit · fysiek (lichamelijk) · schoolkind"],
+ ["l3","begrip","menopauze","de menstruatie stopt definitief · fysiek (lichamelijk) · volwassene"],
+ ["l3","begrip","groeispurt","het lichaam groeit in korte tijd erg snel · fysiek · jongere"],
+ ["l3","begrip","kopvoeter tekenen","een hoofd tekenen met armen en benen eraan · fysiek (motorisch) · kleuter"],
+ ["l3","begrip","zindelijk worden","sluitspieren leren beheersen · fysiek (motorisch) · peuter"],
+ ["l3","begrip","brabbelen","klanken die nog geen echte woorden zijn · cognitief (taal) · baby"],
+ ["l3","begrip","tweewoordzin","twee woorden combineren, zoals ‘mama komen’ · cognitief (taal) · peuter"],
+ ["l3","begrip","lichaamsschema","weten waar je lichaamsdelen zijn · cognitief (denken) · peuter"],
+ ["l3","begrip","getalbegrip","begrijpen wat een klein aantal (bv. vijf) betekent · cognitief (denken) · kleuter"],
+ ["l3","begrip","orale fase (Freud)","baby: ontdekt de wereld met de mond"],
+ ["l3","begrip","anale fase (Freud)","peuter"],
+ ["l3","begrip","fallische fase (Freud)","kleuter"],
+ ["l3","begrip","latentiefase (Freud)","schoolkind"],
+ ["l3","begrip","genitale fase (Freud)","jongere"],
+ ["l3","begrip","preconventioneel (Kohlberg)","iets doen voor een beloning of om straf te vermijden · peuter en kleuter"],
+ ["l3","begrip","conventioneel (Kohlberg)","regels volgen en rekening houden met wat anderen verwachten · schoolkind"],
+ ["l3","begrip","postconventioneel (Kohlberg)","zelf kritisch nadenken over wat rechtvaardig is, ook tegen de regels in · jongere"]
+],
+sorteer:[
+ {id:"p2-s-l1-progreg",les:"l1",titel:"Progressie of regressie?",opdracht:"Gaat de vaardigheid vooruit of achteruit?",
+  kolommen:["Progressie","Regressie"],
+  items:[["Ida leest steeds vlotter",0],["Yasmine leert voor het eerst fietsen",0],["Arthaud (72) leert videobellen",0],["Een kind leert zwemmen",0],["Jan hoort minder goed dan vroeger",1],["Een oudere heeft meer moeite om kleine letters te lezen",1],["Iemand kan minder vlot stappen",1],["Mia (72) hoort minder goed",1]]},
+ {id:"p2-s-l2-domein",les:"l2",titel:"Welk domein?",opdracht:"Bij welk ontwikkelingsdomein hoort het?",
+  kolommen:["Fysiek","Cognitief","Socio-emotioneel"],
+  items:[["Een peuter leert springen",0],["Een adolescent krijgt een groeispurt",0],["Een baby herkent de stem van een vertrouwde persoon",0],["Een leerling onthoudt een moeilijke code",1],["Een kleuter gebruikt een nieuw woord in een zin",1],["Een jongere denkt na over welke waarden belangrijk zijn",1],["Een kind vraagt of het mag meespelen",2],["Een peuter leert zichzelf te kalmeren",2],["Een hechte band met een vertrouwde verzorger",2]]},
+ {id:"p2-s-l2-fysiek",les:"l2",titel:"Fysiek: welk onderdeel?",opdracht:"Lichamelijk, motorisch of sensorisch?",
+  kolommen:["Lichamelijk","Motorisch","Sensorisch"],
+  items:[["Eerste tandjes",0],["Menopauze",0],["Grijs haar en een kale plek",0],["Schaamhaar en stemverandering",0],["Zelfstandig leren zitten",1],["Een kopvoeter tekenen",1],["Netjes schrijven",1],["Een wandelstok gebruiken",1],["Verschil zien tussen licht en donker",2],["Oog-handcoördinatie",2],["Een leesbril nodig",2],["Een hoorapparaat nodig",2]]},
+ {id:"p2-s-l2-cogn",les:"l2",titel:"Cognitief: welk onderdeel?",opdracht:"Denken, taal of persoonlijkheid?",
+  kolommen:["Denken","Taal","Persoonlijkheid"],
+  items:[["Objectpermanentie",0],["Getallen tot 5 begrijpen",0],["Tafels van vermenigvuldiging leren",0],["Abstract denken",0],["Dementie",0],["Brabbelen",1],["Veel waaromvragen stellen",1],["Jongerentaal gebruiken",1],["Afasie",1],["Egocentrisch denken",2],["Empathie",2],["Eigen identiteit zoeken",2],["Peuterpuberteit",2]]},
+ {id:"p2-s-l2-socemo",les:"l2",titel:"Socio-emotioneel: sociaal of emotioneel?",opdracht:"Sociaal (omgaan met anderen) of emotioneel (gevoelens)?",
+  kolommen:["Sociaal","Emotioneel"],
+  items:[["Eenkennigheid rond 8 maanden",0],["Parallelspel",0],["Ouders als voorbeeld nemen",0],["Eerste hechte vrienden",0],["Zelfstandiger worden van ouders",0],["Met pensioen gaan",0],["Sociale glimlach",1],["Koppigheidsfase",1],["Kinderangsten, zoals angst voor monsters",1],["Identiteitscrisis",1],["Midlifecrisis",1],["Rouwen bij het verlies van dierbaren",1]]},
+ {id:"p2-s-l3-jongoud",les:"l3",titel:"Baby, peuter of kleuter?",opdracht:"In welke levensfase is dit typisch?",
+  kolommen:["Baby","Peuter","Kleuter"],
+  items:[["Objectpermanentie",0],["Brabbelen",0],["Eenkennigheid",0],["Orale fase",0],["Zindelijk worden",1],["Tweewoordzin",1],["Parallelspel",1],["Peuterpuberteit",1],["Kopvoeter tekenen",2],["Waaromvragen",2],["Empathie",2],["Kinderangsten",2]]},
+ {id:"p2-s-l3-groot",les:"l3",titel:"Schoolkind, jongere, volwassene of oudere?",opdracht:"In welke levensfase is dit typisch?",
+  kolommen:["Schoolkind","Jongere","Volwassene","Oudere"],
+  items:[["Tafels leren",0],["Latentiefase",0],["Eerste hechte vrienden",0],["Abstract denken",1],["Identiteitscrisis",1],["Jongerentaal",1],["Menopauze",2],["Midlifecrisis",2],["Een gezin stichten",2],["Dementie",3],["Afasie",3],["Rouwen bij het verlies van dierbaren",3]]}
+],
+volgorde:[
+ {id:"p2-v-fasen",les:"l1",titel:"De levensfasen",opdracht:"Zet de levensfasen in de juiste volgorde.",
+  items:["Pasgeborene","Babyfase","Peuterfase","Kleuterfase","Schoolkindfase","Adolescentiefase","Volwassenheid","Ouderdom"],
+  jaren:["0–4 weken","4 w – 1 j 6 m","1 j 6 m – 3 j","3–6 j","6–12 j","12–18 j","18–60 j","60+"]},
+ {id:"p2-v-freud",les:"l3",titel:"De fasen van Freud",opdracht:"Zet de fasen van Freud in de juiste volgorde.",
+  items:["Orale fase","Anale fase","Fallische fase","Latentiefase","Genitale fase"],
+  jaren:["baby","peuter","kleuter","schoolkind","jongere"]},
+ {id:"p2-v-kohlberg",les:"l3",titel:"De niveaus van Kohlberg",opdracht:"Zet de niveaus van morele ontwikkeling in de juiste volgorde.",
+  items:["Preconventioneel: beloning krijgen of straf vermijden","Conventioneel: regels volgen","Postconventioneel: zelf kritisch nadenken over wat rechtvaardig is"],
+  jaren:["peuter, kleuter","schoolkind","jongere"]},
+ {id:"p2-v-taal",les:"l3",titel:"Taal door het leven",opdracht:"Zet de taalontwikkeling in de juiste volgorde.",
+  items:["Brabbelen","Zinnen met één of twee woorden","Veel waaromvragen stellen","Een tweede taal leren","Jongerentaal gebruiken"],
+  jaren:["baby","peuter","kleuter","schoolkind","jongere"]}
+],
+verbind:[
+ {id:"p2-c-lich",les:"l3",titel:"Schema: lichamelijk",opdracht:"Verbind elk kenmerk met de levensfase.",
+  paren:[["eerste tandjes","baby"],["20 melktanden","peuter"],["eerste wisseltanden","kleuter"],["wisseltanden en prepuberteit","schoolkind"],["schaamhaar en stemverandering","jongere"],["menopauze","volwassene"],["grijs haar en een kale plek","oudere"]]},
+ {id:"p2-c-mot",les:"l3",titel:"Schema: motorisch",opdracht:"Verbind elk kenmerk met de levensfase.",
+  paren:[["zelfstandig leren zitten","baby"],["zindelijk worden","peuter"],["een kopvoeter tekenen","kleuter"],["netjes schrijven","schoolkind"],["soms onhandig tijdens een groeispurt","jongere"],["vaak veel energie en kracht","volwassene"],["sommigen gebruiken een wandelstok","oudere"]]},
+ {id:"p2-c-sens",les:"l3",titel:"Schema: sensorisch",opdracht:"Verbind elk kenmerk met de levensfase.",
+  paren:[["verschil zien tussen licht en donker","baby"],["geluiden beter waarnemen","peuter"],["oog-handcoördinatie","kleuter"],["kleine verschillen tussen vormen zien","schoolkind"],["gevoelig voor veranderingen van het lichaam","jongere"],["soms een leesbril nodig","volwassene"],["soms een hoorapparaat nodig","oudere"]]},
+ {id:"p2-c-denk",les:"l3",titel:"Schema: denken",opdracht:"Verbind elk kenmerk met de levensfase.",
+  paren:[["objectpermanentie","baby"],["lichaamsdelen kennen","peuter"],["getallen tot 5 begrijpen","kleuter"],["tafels van vermenigvuldiging leren","schoolkind"],["abstract denken","jongere"],["nieuwe manieren om problemen op te lossen","volwassene"],["dementie kan voorkomen","oudere"]]},
+ {id:"p2-c-taal",les:"l3",titel:"Schema: taal",opdracht:"Verbind elk kenmerk met de levensfase.",
+  paren:[["brabbelen","baby"],["zinnen met één of twee woorden","peuter"],["veel waaromvragen stellen","kleuter"],["een tweede taal leren","schoolkind"],["jongerentaal gebruiken","jongere"],["een nieuwe taal leren","volwassene"],["afasie kan voorkomen","oudere"]]},
+ {id:"p2-c-pers",les:"l3",titel:"Schema: persoonlijkheid",opdracht:"Verbind elk kenmerk met de levensfase.",
+  paren:[["egocentrisch, orale fase","baby"],["peuterpuberteit, anale fase","peuter"],["empathie, fallische fase","kleuter"],["zich beter beheersen, latentiefase","schoolkind"],["eigen identiteit zoeken, genitale fase","jongere"],["persoonlijkheid wordt stabieler","volwassene"],["terugkijken op het leven","oudere"]]},
+ {id:"p2-c-soc",les:"l3",titel:"Schema: sociaal",opdracht:"Verbind elk kenmerk met de levensfase.",
+  paren:[["eenkennigheid rond 8 maanden","baby"],["parallelspel","peuter"],["ouders als voorbeeld nemen","kleuter"],["eerste hechte vrienden","schoolkind"],["zelfstandiger worden van ouders","jongere"],["een gezin stichten","volwassene"],["met pensioen gaan","oudere"]]},
+ {id:"p2-c-emo",les:"l3",titel:"Schema: emotioneel",opdracht:"Verbind elk kenmerk met de levensfase.",
+  paren:[["sociale glimlach","baby"],["koppigheidsfase","peuter"],["kinderangsten (monsters)","kleuter"],["identiteitscrisis","jongere"],["midlifecrisis","volwassene"],["rouwen bij verlies van dierbaren","oudere"]]},
+ {id:"p2-c-taken",les:"l1",titel:"Ontwikkelingstaken",opdracht:"Verbind elke ontwikkelingstaak met de levensfase.",
+  paren:[["zelfstandiger worden en leren communiceren","peuter"],["samenwerken en schoolse vaardigheden leren","lagereschoolkind"],["een eigen identiteit ontdekken","adolescent"],["omgaan met veranderingen in het dagelijks leven","oudere"]]}
+],
+mc:[
+ ["l1","Wat onderzoekt de levenslooppsychologie?",["Hoe mensen veranderen tijdens het hele leven","Alleen hoe baby’s groeien","Hoe je observeert","Hoe het brein werkt bij ouderen"],0,"Niet alleen bij kinderen: het hele leven."],
+ ["l1","Ontwikkeling betekent altijd vooruitgang.",["Waar","Niet waar"],1,"Ontwikkeling = verandering: progressie of regressie."],
+ ["l1","Arthaud (72) hoort minder goed maar leert videobellen. Wat klopt?",["Er is regressie én progressie","Er is alleen regressie","Er is alleen progressie","Er is geen ontwikkeling"],0,"Progressie en regressie kunnen tegelijk voorkomen."],
+ ["l1","In welke levensfase zit iemand van 2 jaar en 8 maanden?",["Peuterfase","Babyfase","Kleuterfase","Schoolkindfase"],0,"De peuterfase loopt van 1 jaar en 6 maanden tot 3 jaar."],
+ ["l1","Tot wanneer loopt de babyfase volgens de examenwijzer?",["Tot 1 jaar en 6 maanden","Tot 1 jaar","Tot 3 jaar","Tot 4 weken"],0,"De pasgeborene is 0 tot 4 weken."],
+ ["l1","Van welke leeftijd tot welke leeftijd loopt de adolescentiefase?",["12 tot 18 jaar","6 tot 12 jaar","18 tot 60 jaar","10 tot 16 jaar"],0,"Daarna volgt de volwassenheid."],
+ ["l1","Waarom zijn de leeftijdsgrenzen geen strenge regels?",["Niet iedereen ontwikkelt zich even snel","Omdat niemand ze kent","Omdat ze elk jaar veranderen","Omdat alleen artsen ze gebruiken"],0,"De leeftijden zijn richtlijnen."],
+ ["l1","Een ontwikkelingstaak is een examen dat je moet halen om naar de volgende fase te gaan.",["Waar","Niet waar"],1,"Iedereen groeit op zijn eigen tempo, en omgeving en cultuur spelen mee."],
+ ["l1","Omita ontdekt welke kledingstijl bij haar past. Welke ontwikkelingstaak herken je?",["Een eigen identiteit ontdekken (adolescent)","Zindelijk worden (peuter)","Omgaan met veranderingen (oudere)","Leren stappen (baby)"],0,"Typisch voor de adolescentie."],
+ ["l2","Welke drie ontwikkelingsdomeinen zijn er?",["Fysiek, cognitief en socio-emotioneel","Lichamelijk, motorisch en sensorisch","Denken, taal en persoonlijkheid","Sociaal, emotioneel en moreel"],0,"De andere rijtjes zijn onderdelen van één domein."],
+ ["l2","Bij welk domein hoort ‘motorisch’?",["Fysiek","Cognitief","Socio-emotioneel"],0,"Fysiek: lichamelijk, motorisch, sensorisch."],
+ ["l2","Bij welk domein hoort ‘persoonlijkheid’?",["Cognitief","Fysiek","Socio-emotioneel"],0,"Cognitief: denken, taal, persoonlijkheid (zelfbewustzijn, seksueel, moreel)."],
+ ["l2","Een baby herkent de stem van een vertrouwde persoon. Welk onderdeel?",["Sensorisch","Motorisch","Taal","Sociaal"],0,"Fysiek, sensorisch: de zintuigen."],
+ ["l2","Mohammed (2) stampt boos en roept ‘IK ZELF!’. Welk onderdeel?",["Socio-emotioneel: emotioneel","Fysiek: lichamelijk","Cognitief: taal","Fysiek: sensorisch"],0,"Ook ‘persoonlijkheid’ (zelfstandigheid) mag volgens de sleutel."],
+ ["l2","Nelina (15) groeit in korte tijd heel snel. Welk onderdeel?",["Fysiek: lichamelijk","Cognitief: denken","Socio-emotioneel: sociaal","Cognitief: taal"],0,"Een groeispurt. Struikelen over haar voeten = motorisch."],
+ ["l2","Wat moet je op het examen noemen bij een situatie?",["Het domein, het onderdeel én een bewijs uit de tekst","Alleen het domein","Alleen de leeftijd","Alleen je mening"],0,"Zo krijg je alle punten."],
+ ["l2","Wat is hechting?",["Een hechte band met een vertrouwde verzorger","Een ziekte bij ouderen","Naast elkaar spelen","Abstract denken"],0,"Dat bespreken we later uitgebreider."],
+ ["l3","Wat is objectpermanentie?",["Weten dat iets blijft bestaan, ook als je het niet ziet","Een object goed vastpakken","Geen objecten herkennen","Altijd hetzelfde speelgoed willen"],0,"Cognitief, denken, babyfase (meestal 6–12 maanden)."],
+ ["l3","Egocentrisch betekent hetzelfde als egoïstisch.",["Waar","Niet waar"],1,"Egocentrisch = je moeilijk kunnen verplaatsen in het standpunt van een ander."],
+ ["l3","Wat is parallelspel?",["Kinderen spelen naast elkaar, maar nog niet echt samen","Kinderen spelen samen een rollenspel","Een spel met regels","Alleen spelen"],0,"Socio-emotioneel, sociaal, peuter."],
+ ["l3","Wat is afasie?",["Moeite met spreken of taal begrijpen door hersenschade","Problemen met het geheugen","Niet meer kunnen stappen","Slecht horen"],0,"Cognitief, taal, kan voorkomen bij ouderen."],
+ ["l3","Wat is empathie?",["Begrijpen of aanvoelen wat iemand anders voelt","Vooral aan jezelf denken","Bang zijn voor onbekenden","Abstract denken"],0,"Cognitief, persoonlijkheid, kleuter."],
+ ["l3","In welke fase komt eenkennigheid typisch voor?",["Baby (rond 8 maanden)","Peuter","Kleuter","Jongere"],0,"Een baby voelt zich veilig bij bekenden en kan bang zijn voor onbekenden."],
+ ["l3","Wat is abstract denken?",["Nadenken over wat je niet kunt zien of vastpakken, zoals vrijheid","Getallen tot 5 begrijpen","Tekeningen maken","Lichaamsdelen kennen"],0,"Cognitief, denken, jongere."],
+ ["l3","Welke fase van Freud hoort bij de baby?",["Orale fase","Anale fase","Fallische fase","Latentiefase"],0,"Baby’s ontdekken de wereld vooral met hun mond."],
+ ["l3","Wat is het preconventionele niveau volgens Kohlberg?",["Iets doen voor een beloning of om straf te vermijden","Regels volgen omdat anderen dat verwachten","Zelf kritisch nadenken over wat rechtvaardig is","Geen geweten hebben"],0,"Peuter en kleuter in het schema."],
+ ["l3","Een jongere komt op voor wat rechtvaardig is, ook al gaat dat tegen de regels in. Welk niveau van Kohlberg?",["Postconventioneel","Conventioneel","Preconventioneel"],0,"Post = voorbij de regels."],
+ ["l3","Welk kenmerk hoort bij de oudere in het schema (emotioneel)?",["Rouwen bij het verlies van dierbaren","Midlifecrisis","Identiteitscrisis","Koppigheidsfase"],0,"De midlifecrisis hoort bij de volwassene."],
+ ["l3","Een kleuter tekent een hoofd met armen en benen eraan. Hoe heet dat en welk onderdeel?",["Kopvoeter · fysiek, motorisch","Lichaamsschema · cognitief, denken","Objectpermanentie · cognitief, denken","Prepuberteit · fysiek, lichamelijk"],0,"Het staat in het vakje kleuter – motorisch."],
+ ["l3","Welk kenmerk staat bij de peuter in het vakje ‘taal’?",["Zinnen met één of twee woorden","Brabbelen","Veel waaromvragen stellen","Jongerentaal"],0,"Brabbelen = baby, waaromvragen = kleuter."]
+],
+gaten:[
+ {id:"p2-g-l1",les:"l1",titel:"Levensloop en fasen",
+  tekst:"De {levenslooppsychologie} onderzoekt hoe mensen veranderen tijdens het hele leven. Gaat een vaardigheid vooruit, dan spreken we van {progressie}. Gaat ze achteruit, dan is het {regressie}. Een kind van 2 jaar is een {peuter}. De kleuterfase loopt van 3 tot {6} jaar. Wat je in een fase leert, heet een {ontwikkelingstaak}.",
+  extra:["sensorisch","12","afasie"]},
+ {id:"p2-g-l2",les:"l2",titel:"De drie domeinen",
+  tekst:"Er zijn drie ontwikkelingsdomeinen. De {fysieke} ontwikkeling gaat over je lichaam: lichamelijk, {motorisch} en {sensorisch}. De {cognitieve} ontwikkeling gaat over denken, {taal} en persoonlijkheid. De {socio-emotionele} ontwikkeling gaat over gevoelens en omgaan met anderen: sociaal en {emotioneel}.",
+  extra:["progressie","moreel","peuter"]},
+ {id:"p2-g-l3",les:"l3",titel:"Vaktermen",
+  tekst:"Een baby die weet dat een speeltje blijft bestaan onder een doek, heeft {objectpermanentie}. Kinderen die naast elkaar spelen maar nog niet samen, doen aan {parallelspel}. Een kleuter die aanvoelt wat een ander voelt, toont {empathie}. Een jongere die nadenkt over vrijheid, kan {abstract} denken. Bij ouderen kan {dementie} voorkomen: problemen met geheugen en denken. Moeite met taal door hersenschade heet {afasie}.",
+  extra:["egoïstisch","menopauze","brabbelen"]}
+]
+}
+];
+
+/* =====================================================================
+   APP
+   ===================================================================== */
+const app = document.getElementById("app");
+const KEY = "psychologie-oefenen-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
+function initStore(){ store.best = store.best || {}; store.known = store.known || {}; store.days = store.days || {}; store.log = store.log || []; store.err = store.err || {}; }
+initStore();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+function saveBest(id, pct){ store.best[id] = Math.max(store.best[id] || 0, pct); save(); }
+
+/* ---- bijhouden voor het overzicht ---- */
+const DOW = ["zo","ma","di","wo","do","vr","za"];
+const pad2 = n => String(n).padStart(2, "0");
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
+const keyDate = k => new Date(k + "T12:00:00");
+function lastKeys(n){ const d = new Date(); d.setHours(12, 0, 0, 0); const out = []; for (let i = 0; i < n; i++) { out.push(dayKey(d)); d.setDate(d.getDate() - 1); } return out.reverse(); }
+function fmtDur(ms){ const m = Math.round(ms / 60000); if (ms > 0 && m < 1) return "< 1 min"; return m < 60 ? m + " min" : Math.floor(m / 60) + " u " + (m % 60) + " min"; }
+function fmtDate(t, time){ const d = new Date(t); let s = DOW[d.getDay()] + " " + d.getDate() + " " + d.toLocaleDateString("nl-BE", {month:"short"}).replace(".", ""); if (time) s += ", " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); return s; }
+let cur = null, lastT = 0;
+// start van een oefenbeurt
+function begin(type, titel, lesId){
+  const now = Date.now();
+  cur = {t0:now, t1:now, h:H.id, type, titel, les:lesId, ms:0, a:0, ok:0, pct:null};
+  store.log = store.log.filter(r => r.a > 0);
+  store.log.unshift(cur); store.log = store.log.slice(0, 80); lastT = now; save();
+}
+// één antwoord: telt tijd (max. 90 s per antwoord) en houdt fouten bij
+function rec(key, label, juist, ok){
+  const now = Date.now(), dt = Math.min(Math.max(now - (lastT || now), 0), 90000); lastT = now;
+  const dk = dayKey(now), d = store.days[dk] = store.days[dk] || {ms:0, a:0, ok:0};
+  d.ms += dt; d.a++; if (ok) d.ok++;
+  if (cur) { cur.ms += dt; cur.a++; if (ok) cur.ok++; cur.t1 = now; }
+  const k = H.id + "|" + key, e = store.err[k] = store.err[k] || {r:0, w:0};
+  e.label = label; e.juist = juist; if (ok) e.r++; else e.w++; e.l = ok ? 1 : 0;
+  save();
+}
+function endRun(pct){ if (cur) { cur.pct = pct; cur.fin = true; save(); } }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// Normaliseer data
+HOOFDSTUKKEN.forEach(H => {
+  H.kaarten = H.kaarten.map(([les, t, v, a]) => ({les, t, v, a, id: H.id + "|" + v}));
+  H.mc = H.mc.map(([les, v, o, a, u]) => ({les, v, o, a, u}));
+  H.sorteer.forEach(s => s.items = s.items.map(([t, k], i) => ({t, k, i})));
+});
+
+let H = HOOFDSTUKKEN.find(h => h.id === store.hfd) || HOOFDSTUKKEN[0];
+let les = "alle";
+let act = {};
+const inItem = x => les === "alle" || x.les === les;
+const inSet = s => les === "alle" || s.les === les;
+const lesNaam = id => id === "mix" ? "Hele hoofdstuk" : (H.lessen.find(l => l.id === id) || {}).kort || "";
+
+app.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  const f = act[el.dataset.act];
+  if (f) f(el.dataset, el);
+});
+app.addEventListener("dragstart", e => { const el = e.target.closest("[data-drag]"); if (el && act.dragstart) act.dragstart(el.dataset); });
+app.addEventListener("dragover", e => { if (e.target.closest("[data-drop]")) e.preventDefault(); });
+app.addEventListener("drop", e => { const el = e.target.closest("[data-drop]"); if (el && act.drop) { e.preventDefault(); act.drop(el.dataset); } });
+document.addEventListener("keydown", e => { if (act.key) act.key(e); });
+
+function view(html, scroll){ app.innerHTML = html; if (scroll) window.scrollTo(0, 0); }
+function shell(title, sub, body){
+  return `<header class="bar"><button class="back" data-act="back" aria-label="Terug">← Terug</button><div><h1>${esc(title)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ""}</div></header>${body}`;
+}
+function badge(id){
+  const b = store.best[id];
+  if (b === undefined) return `<span class="badge">nieuw</span>`;
+  return `<span class="badge ${b >= 90 ? "ok" : "mid"}">${b === 100 ? "★ " : ""}${b}%</span>`;
+}
+
+const TYPES = [
+  {id:"kaarten", naam:"Flashcards", ico:"🃏", uitleg:"Begrippen, personen en jaartallen"},
+  {id:"sorteer", naam:"Sorteren", ico:"🗂️", uitleg:"Leg elk kaartje in de juiste kolom"},
+  {id:"volgorde", naam:"Volgorde", ico:"🔢", uitleg:"Zet in de juiste volgorde"},
+  {id:"verbind", naam:"Verbinden", ico:"🔗", uitleg:"Zoek wat bij elkaar hoort"},
+  {id:"mc", naam:"Meerkeuze", ico:"✅", uitleg:"Kies het juiste antwoord, met uitleg"},
+  {id:"gaten", naam:"Gatentekst", ico:"✏️", uitleg:"Vul de kernwoorden in"},
+  {id:"toets", naam:"Mini-toets", ico:"🎯", uitleg:"10 vragen door elkaar, met score"}
+];
+
+/* ---------------- HOME ---------------- */
+function home(){
+  const chips = [["alle","Alles"], ...H.lessen.map(l => [l.id, l.kort])]
+    .map(([id, n]) => `<button class="chip ${les === id ? "on" : ""}" data-act="les" data-id="${id}">${esc(n)}</button>`).join("");
+  const tiles = TYPES.map(T => {
+    let meta = "", prog = "";
+    if (T.id === "kaarten") {
+      const c = H.kaarten.filter(inItem); const k = c.filter(x => store.known[x.id]).length;
+      meta = `${c.length} kaarten`; prog = `${k}/${c.length} gekend`;
+    } else if (T.id === "mc") {
+      const n = H.mc.filter(inItem).length; meta = `${n} vragen`;
+      const b = store.best["mc|" + H.id + "|" + les]; prog = b !== undefined ? `beste: ${b}%` : "";
+    } else if (T.id === "toets") {
+      meta = "alles door elkaar"; const b = store.best["toets|" + H.id + "|" + les]; prog = b !== undefined ? `beste: ${b}%` : "";
+    } else {
+      const s = H[T.id].filter(inSet); const d = s.filter(x => store.best[x.id] !== undefined).length;
+      meta = `${s.length} oefeningen`; prog = `${d}/${s.length} gedaan`;
+    }
+    return `<button class="tile" data-act="open" data-type="${T.id}"><span class="ico">${T.ico}</span><b>${T.naam}</b><span class="meta">${T.uitleg} · ${meta}</span>${prog ? `<span class="prog">${prog}</span>` : ""}</button>`;
+  }).join("");
+  const seg = HOOFDSTUKKEN.length > 1
+    ? `<div class="seg" role="tablist" aria-label="Hoofdstuk">${HOOFDSTUKKEN.map(h => { const [code, naam] = h.titel.split(" – "); return `<button class="${h === H ? "on" : ""}" data-act="hfd" data-id="${h.id}" role="tab" aria-selected="${h === H}"><b>${esc(code)}</b><small>${esc(naam || "")}</small></button>`; }).join("")}</div>` : "";
+  view(`<div class="top"><div><h1>Psychologie oefenen</h1><p class="sub">${esc(H.titel)}</p></div></div>
+    ${seg}<div class="chips">${chips}</div><div class="tiles">${tiles}</div>
+    <footer><span>Je vooruitgang wordt bewaard op dit toestel.</span><span class="links"><button data-act="stats">Overzicht</button><button data-act="reset">Vooruitgang wissen</button></span></footer>`, true);
+  act = {
+    hfd: d => { H = HOOFDSTUKKEN.find(h => h.id === d.id); store.hfd = H.id; save(); les = "alle"; home(); },
+    les: d => { les = d.id; home(); },
+    open: d => {
+      if (d.type === "kaarten") return kaarten();
+      if (d.type === "mc") return meerkeuze();
+      if (d.type === "toets") return toets();
+      setList(d.type);
+    },
+    stats: overzicht,
+    reset: () => { if (confirm("Alle vooruitgang wissen?")) { store = {}; initStore(); cur = null; save(); home(); } }
+  };
+}
+
+/* ---------------- OVERZICHT ---------------- */
+function overzicht(){
+  const sum = keys => keys.reduce((o, k) => { const d = store.days[k]; if (d && d.a) { o.ms += d.ms; o.a += d.a; o.ok += d.ok; o.n++; } return o; }, {ms:0, a:0, ok:0, n:0});
+  const today = sum([dayKey(Date.now())]), week = sum(lastKeys(7)), all = sum(Object.keys(store.days));
+  const tile = (k, o, extra) => `<div class="ktile"><div class="k">${k}</div><div class="v">${fmtDur(o.ms)}</div><div class="s">${o.a} antwoord${o.a === 1 ? "" : "en"}${extra ? "<br>" + extra : ""}</div></div>`;
+  const ks = lastKeys(14), vals = ks.map(k => store.days[k] || {ms:0, a:0, ok:0});
+  const top = Math.max(10, Math.ceil(Math.max(0, ...vals.map(v => v.ms / 60000)) / 10) * 10);
+  const bars = ks.map((k, i) => { const m = vals[i].ms / 60000; return `<button class="b ${m ? "" : "zero"}" data-act="dag" data-i="${i}" aria-label="${fmtDate(keyDate(k))}: ${fmtDur(vals[i].ms)}"><i style="height:${m ? Math.max(3, 100 * m / top) + "%" : "2px"}"></i></button>`; }).join("");
+  const days = ks.map((k, i) => `<span class="${i === 13 ? "today" : ""}">${DOW[keyDate(k).getDay()]}</span>`).join("");
+  const readout = i => { const v = vals[i]; return `<b>${i === 13 ? "Vandaag" : fmtDate(keyDate(ks[i]))}</b> · ` + (v.a ? `${fmtDur(v.ms)} · ${v.a} antwoorden · ${Math.round(100 * v.ok / v.a)}% juist` : "niet geoefend"); };
+
+  // per les
+  const setTypes = ["sorteer", "volgorde", "verbind", "gaten"];
+  const lessen = HOOFDSTUKKEN.map(HC => `<li class="hchap">${esc(HC.titel)}</li>` + HC.lessen.concat([{id:"mix", kort:"Hele hoofdstuk"}]).map(L => {
+    const cs = HC.kaarten.filter(k => k.les === L.id), known = cs.filter(k => store.known[k.id]).length;
+    const sets = setTypes.flatMap(t => HC[t].filter(s => s.les === L.id));
+    const done = sets.filter(s => store.best[s.id] !== undefined);
+    const avg = done.length ? Math.round(done.reduce((a, s) => a + store.best[s.id], 0) / done.length) : null;
+    const sk = L.id === "mix" ? "alle" : L.id;
+    const mc = store.best["mc|" + HC.id + "|" + sk], tt = store.best["toets|" + HC.id + "|" + sk];
+    const pct = (cs.length ? known / cs.length : 0) * 50 + (sets.length ? done.length / sets.length : 0) * 50;
+    const lines = [];
+    if (cs.length) lines.push(`Flashcards: <b>${known}/${cs.length}</b> gekend`);
+    if (sets.length) lines.push(`Oefeningen: <b>${done.length}/${sets.length}</b> gedaan${avg !== null ? ` · gemiddeld ${avg}%` : ""}`);
+    lines.push(`Meerkeuze${L.id === "mix" ? " (alles)" : ""}: ${mc !== undefined ? `<b>${mc}%</b>` : "—"} · Mini-toets${L.id === "mix" ? " (alles)" : ""}: ${tt !== undefined ? `<b>${tt}%</b>` : "—"}`);
+    return `<li><div class="t1"><span>${esc(L.kort)}</span><b>${Math.round(pct)}%</b></div><div class="track"><i style="width:${pct}%"></i></div><div class="t2">${lines.join("<br>")}</div></li>`;
+  }).join("")).join("");
+
+  // oefenbeurten
+  const runs = store.log.filter(r => r.a > 0).slice(0, 40).map(r => {
+    const status = r.fin ? `<span class="badge ${r.pct >= 90 ? "ok" : "mid"}">${r.pct}%</span>`
+      : r.type === "Flashcards" ? `<span class="badge">${r.ok}/${r.a} gekend</span>` : `<span class="badge">gestopt</span>`;
+    return `<li><div class="r1"><b>${fmtDate(r.t0, true)}</b><span>${fmtDur(r.ms)} · ${r.a} antw.</span></div><div class="r2">${esc((r.h || "").toUpperCase())} · ${esc(r.type)} · ${esc(r.titel)}</div><div class="r3">${status}</div></li>`;
+  }).join("") || `<li class="empty">Nog niets geoefend op dit toestel.</li>`;
+
+  // moeilijkst
+  const ratio = e => e.w / (e.r + e.w);
+  const hard = Object.entries(store.err).filter(([k, e]) => e.w > 0)
+    .sort((a, b) => b[1].w - a[1].w || ratio(b[1]) - ratio(a[1])).slice(0, 15).map(([k, e]) =>
+      `<li><div><span class="hl"><small style="color:var(--muted)">${esc(k.split("|")[0].toUpperCase())}</small> ${esc(e.label)}</span><span class="hj">➜ ${esc(e.juist)}</span></div><span class="x">${e.w}× fout<small>${e.r}× juist${e.l === 1 ? " · laatst juist" : " · laatst fout"}</small></span></li>`).join("")
+    || `<li class="empty">Nog geen fouten.</li>`;
+
+  view(shell("Overzicht", "Alle hoofdstukken", `
+    <div class="box"><h2>Oefentijd</h2><div class="ktiles">${tile("Vandaag", today, "")}${tile("7 dagen", week, `${week.n} dag${week.n === 1 ? "" : "en"} geoefend`)}${tile("Totaal", all, all.a ? `${Math.round(100 * all.ok / all.a)}% juist` : "")}</div>
+      <div class="read" id="k-read">${readout(13)}</div>
+      <div class="plot"><span class="ytop">${top} min</span><div class="bars">${bars}</div></div><div class="days">${days}</div>
+      <p class="note">Minuten per dag, laatste 14 dagen. Tik op een dag voor details. Alleen actieve tijd telt: per antwoord maximaal anderhalve minuut.</p></div>
+    <div class="box"><h2>Per les</h2><ul class="tlist">${lessen}</ul><p class="note">Gekend = bij de flashcards de laatste keer ‘Kende ik’. Percentage = helft flashcards, helft oefeningen gedaan.</p></div>
+    <div class="box"><h2>Oefenbeurten</h2><ul class="rlist">${runs}</ul></div>
+    <div class="box"><h2>Wat nog moeilijk is</h2><ul class="hard">${hard}</ul></div>
+    <p class="note center">Deze gegevens staan alleen op dit toestel, in deze browser.</p>`), true);
+  act = { back: home, dag: d => { app.querySelector("#k-read").innerHTML = readout(+d.i); app.querySelectorAll(".bars .b").forEach(b => b.classList.toggle("sel", b.dataset.i === d.i)); } };
+}
+
+/* ---------------- LIJST VAN OEFENINGEN ---------------- */
+function setList(type){
+  const T = TYPES.find(t => t.id === type);
+  const sets = H[type].filter(inSet);
+  const items = sets.map(s => `<button class="item" data-act="start" data-id="${s.id}"><span><b>${esc(s.titel)}</b><small>${esc(lesNaam(s.les))}</small></span>${badge(s.id)}</button>`).join("");
+  view(shell(T.naam, T.uitleg, `<div class="list">${items || '<p class="empty">Nog geen oefeningen voor deze les.</p>'}</div>`), true);
+  const starters = {sorteer, volgorde, verbind, gaten};
+  act = { back: home, start: d => starters[type](H[type].find(s => s.id === d.id), () => setList(type)) };
+}
+
+/* ---------------- RESULTAAT ---------------- */
+function resultaat(title, pct, extra, retry, back){
+  const cls = pct >= 90 ? "ok" : pct >= 60 ? "mid" : "low";
+  const msg = pct === 100 ? "Perfect! 🎉" : pct >= 90 ? "Heel goed! 💪" : pct >= 60 ? "Goed bezig. Oefen de fouten nog eens." : "Lees dit stuk nog eens na in de leestekst en probeer opnieuw.";
+  view(shell(title, "", `<div class="result"><div class="score ${cls}">${pct}%</div><p class="msg">${msg}</p>${extra || ""}
+    <div class="row center"><button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div></div>`), true);
+  act = {retry, back};
+}
+
+/* ---------------- FLASHCARDS ---------------- */
+function kaarten(){
+  let filter = "alle", omgekeerd = false, alleenNieuw = false;
+  let queue = [], flipped = false, total = 0, gekend = 0;
+  function build(){
+    let c = H.kaarten.filter(inItem).filter(k => filter === "alle" || k.t === filter);
+    if (alleenNieuw) c = c.filter(k => !store.known[k.id]);
+    queue = shuffle(c); total = queue.length; gekend = 0; flipped = false;
+    begin("Flashcards", lesNaam(les) || "Alles", les);
+  }
+  const typeNaam = {begrip:"Begrip", persoon:"Persoon", datum:"Jaartal"};
+  function render(){
+    const fchips = [["alle","Alles"],["begrip","Begrippen"],["persoon","Personen"],["datum","Jaartallen"]]
+      .filter(([id]) => id === "alle" || H.kaarten.some(k => k.t === id))
+      .map(([id, n]) => `<button class="toggle ${filter === id ? "on" : ""}" data-act="filter" data-id="${id}">${n}</button>`).join("");
+    const opts = `<div class="opts">${fchips}<button class="toggle ${omgekeerd ? "on" : ""}" data-act="omk">⇄ Omgekeerd</button><button class="toggle ${alleenNieuw ? "on" : ""}" data-act="nieuw">Alleen nog niet gekend</button></div>`;
+    if (!queue.length) {
+      view(shell("Flashcards", lesNaam(les) || "Alles", opts + `<div class="result"><div class="score ok">${total ? "Klaar!" : "—"}</div><p class="msg">${total ? `Je hebt alle ${total} kaarten doorlopen.` : "Geen kaarten met deze keuze."}</p><div class="row center"><button class="btn primary" data-act="again">Opnieuw</button><button class="btn" data-act="back">Terug</button></div></div>`));
+      return;
+    }
+    const k = queue[0];
+    const voor = omgekeerd ? k.a : k.v, achter = omgekeerd ? k.v : k.a;
+    view(shell("Flashcards", lesNaam(les) || "Alles", opts +
+      `<div class="counter"><span>Nog ${queue.length} kaarten</span><span>✓ ${gekend} gekend</span></div>
+      <button class="flash" data-act="flip" aria-live="polite"><span class="kind">${typeNaam[k.t]}</span>
+        <div class="front">${esc(voor)}</div>${flipped ? `<div class="backside">${esc(achter)}</div>` : `<span class="hint">Tik om om te draaien (spatie)</span>`}</button>
+      ${flipped ? `<div class="row center"><button class="btn bad" data-act="nog">✗ Nog niet</button><button class="btn good" data-act="ok">✓ Kende ik</button></div>` : ""}`));
+  }
+  function answer(ok){
+    const k = queue.shift();
+    store.known[k.id] = ok; rec("k|" + k.v, k.v, k.a, ok);
+    if (ok) gekend++; else queue.splice(Math.min(3, queue.length), 0, k);
+    flipped = false; render();
+  }
+  build(); render(); window.scrollTo(0, 0);
+  act = {
+    back: home,
+    flip: () => { flipped = !flipped; render(); },
+    ok: () => answer(true), nog: () => answer(false),
+    filter: d => { filter = d.id; build(); render(); },
+    omk: () => { omgekeerd = !omgekeerd; flipped = false; render(); },
+    nieuw: () => { alleenNieuw = !alleenNieuw; build(); render(); },
+    again: () => { build(); render(); },
+    key: e => {
+      if (!queue.length) return;
+      if (e.key === " ") { e.preventDefault(); flipped = !flipped; render(); }
+      else if (flipped && e.key === "ArrowRight") answer(true);
+      else if (flipped && e.key === "ArrowLeft") answer(false);
+    }
+  };
+}
+
+/* ---------------- SORTEREN ---------------- */
+function sorteer(set, back){
+  let pool, placed, sel, fout, msg, flash;
+  function reset(){ pool = shuffle(set.items); placed = set.kolommen.map(() => []); sel = null; fout = new Set(); msg = ""; flash = null; begin("Sorteren", set.titel, set.les); }
+  function render(){
+    if (!pool.length) return finish();
+    const chips = pool.map(it => `<button class="card-chip ${sel === it.i ? "sel" : ""} ${fout.has(it.i) ? "wasbad" : ""}" draggable="true" data-drag data-act="pick" data-i="${it.i}">${esc(it.t)}</button>`).join("");
+    const cols = set.kolommen.map((k, ci) => `<button class="col ${sel !== null ? "armed" : ""} ${flash && flash.k === ci ? flash.cls : ""}" data-drop data-act="drop" data-k="${ci}"><h3>${esc(k)}</h3>${placed[ci].map(it => `<span class="card-chip placed">${esc(it.t)}</span>`).join("")}</button>`).join("");
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">${esc(set.opdracht)}<br><small>Tik op een kaartje en dan op de juiste kolom (op een computer kun je ook slepen).</small></div>
+      <div class="pool">${chips}</div><div class="msg ${msg.cls || ""}">${esc(msg.t || "")}</div><div class="cols">${cols}</div>`));
+    flash = null;
+  }
+  function drop(k){
+    if (sel === null) { msg = {t:"Tik eerst op een kaartje.", cls:"bad"}; return render(); }
+    const it = pool.find(x => x.i === sel);
+    rec("s|" + set.id + "|" + it.i, it.t, set.kolommen[it.k], it.k === k);
+    if (it.k === k) { placed[k].push(it); pool = pool.filter(x => x !== it); msg = {t:"Juist! ✓", cls:"good"}; flash = {k, cls:"flash-good"}; }
+    else { fout.add(it.i); msg = {t:`Niet juist: „${it.t}” hoort niet bij ${set.kolommen[k]}. Probeer opnieuw.`, cls:"bad"}; flash = {k, cls:"flash-bad"}; }
+    sel = null; render();
+  }
+  function finish(){
+    const n = set.items.length, pct = Math.round((n - fout.size) / n * 100);
+    saveBest(set.id, pct); endRun(pct);
+    const wrong = set.items.filter(it => fout.has(it.i));
+    const extra = wrong.length ? `<div class="review"><p><b style="color:inherit">Hier vergiste je je eerst:</b></p>${wrong.map(it => `<div>${esc(it.t)} ➜ <b>${esc(set.kolommen[it.k])}</b></div>`).join("")}</div>` : "";
+    resultaat(set.titel, pct, extra, () => { reset(); render(); bind(); }, back);
+  }
+  function bind(){
+    act = {
+      back,
+      pick: d => { const i = +d.i; sel = sel === i ? null : i; msg = ""; render(); },
+      drop: d => drop(+d.k),
+      dragstart: d => { if (d.i !== undefined) sel = +d.i; }
+    };
+  }
+  reset(); render(); bind(); window.scrollTo(0, 0);
+}
+
+/* ---------------- VOLGORDE ---------------- */
+function volgorde(set, back){
+  let pool, ans, checked, toon;
+  function reset(){
+    const idx = set.items.map((_, i) => i);
+    do { pool = shuffle(idx); } while (pool.every((v, i) => v === i) && idx.length > 1);
+    ans = []; checked = false; toon = false;
+    begin("Volgorde", set.titel, set.les);
+  }
+  function render(){
+    const seq = ans.map((v, pos) => {
+      const st = checked ? (v === pos ? "right" : "wrong") : "";
+      const yr = checked && set.jaren && set.jaren[v] ? `<span class="yr">${esc(set.jaren[v])}</span>` : "";
+      return `<button class="card-chip ${st}" data-act="unpick" data-pos="${pos}">${esc(set.items[v])}${yr}</button>`;
+    }).join("") || `<span class="empty">Tik hieronder op wat eerst komt…</span>`;
+    const poolHtml = pool.map(v => `<button class="card-chip" data-act="pick" data-v="${v}">${esc(set.items[v])}</button>`).join("");
+    let bottom = "";
+    if (!checked) bottom = `<div class="row"><button class="btn primary" data-act="check" ${pool.length ? "disabled" : ""}>Controleer</button>${ans.length ? `<button class="btn" data-act="clear">Leegmaken</button>` : ""}</div>`;
+    else {
+      const goed = ans.filter((v, p) => v === p).length;
+      bottom = `<div class="msg ${goed === ans.length ? "good" : "bad"}">${goed} van de ${ans.length} op de juiste plaats.</div>
+        ${toon ? `<div class="review">${set.items.map((t, i) => `<div style="border-left-color:var(--good)">${i + 1}. ${esc(t)}${set.jaren && set.jaren[i] ? ` <b>(${esc(set.jaren[i])})</b>` : ""}</div>`).join("")}</div>` : ""}
+        <div class="row">${goed < ans.length && !toon ? `<button class="btn" data-act="toon">Toon juiste volgorde</button>` : ""}<button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div>`;
+    }
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">${esc(set.opdracht)}</div><div class="seq">${seq}</div>${pool.length ? `<div class="pool">${poolHtml}</div>` : ""}${bottom}`));
+  }
+  reset(); render(); window.scrollTo(0, 0);
+  act = {
+    back,
+    pick: d => { if (checked) return; const v = +d.v; pool = pool.filter(x => x !== v); ans.push(v); render(); },
+    unpick: d => { if (checked) return; const v = ans.splice(+d.pos, 1)[0]; pool.push(v); render(); },
+    clear: () => { pool = pool.concat(ans); ans = []; render(); },
+    check: () => {
+      checked = true;
+      ans.forEach((v, p) => rec("v|" + set.id + "|" + v, `Volgorde „${set.titel}”: ${set.items[v]}`, "plaats " + (v + 1), v === p));
+      const pct = Math.round(ans.filter((v, p) => v === p).length / ans.length * 100);
+      saveBest(set.id, pct); endRun(pct); render();
+    },
+    toon: () => { toon = true; render(); },
+    retry: () => { reset(); render(); }
+  };
+}
+
+/* ---------------- VERBINDEN ---------------- */
+function verbind(set, back){
+  let L, R, selL, selR, done, fout, bad;
+  function reset(){ const idx = set.paren.map((_, i) => i); L = shuffle(idx); R = shuffle(idx); selL = selR = null; done = new Set(); fout = 0; bad = null; begin("Verbinden", set.titel, set.les); }
+  function render(){
+    if (done.size === set.paren.length) return finish();
+    const side = (arr, s, sel, act) => arr.map(i => {
+      const isDone = done.has(i);
+      const cls = isDone ? "done" : (sel === i ? "sel" : "") + (bad && bad[s] === i ? " flash-bad" : "");
+      return `<button class="card-chip ${cls}" data-act="${act}" data-i="${i}" ${isDone ? "disabled" : ""}>${esc(set.paren[i][s])}</button>`;
+    }).join("");
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">${esc(set.opdracht)}<br><small>Tik links en dan rechts (of omgekeerd).</small></div>
+      <div class="counter"><span>${done.size}/${set.paren.length} verbonden</span><span>${fout ? `✗ ${fout} fout` : ""}</span></div>
+      <div class="match"><div class="side">${side(L, 0, selL, "l")}</div><div class="side">${side(R, 1, selR, "r")}</div></div>`));
+    bad = null;
+  }
+  function attempt(){
+    if (selL === null || selR === null) return render();
+    rec("c|" + set.id + "|" + selL, set.paren[selL][0], set.paren[selL][1], selL === selR);
+    if (selL === selR) done.add(selL); else { fout++; bad = [selL, selR]; }
+    selL = selR = null; render();
+  }
+  function finish(){
+    const n = set.paren.length, pct = Math.max(0, Math.round((n - fout) / n * 100));
+    saveBest(set.id, pct); endRun(pct);
+    const extra = `<div class="review">${set.paren.map(p => `<div style="border-left-color:var(--good)">${esc(p[0])} ➜ <b>${esc(p[1])}</b></div>`).join("")}</div>`;
+    resultaat(set.titel, pct, (fout ? `<p>${fout} keer fout verbonden.</p>` : "") + extra, () => { reset(); bindV(); render(); }, back);
+  }
+  function bindV(){
+    act = {
+      back,
+      l: d => { selL = selL === +d.i ? null : +d.i; attempt(); },
+      r: d => { selR = selR === +d.i ? null : +d.i; attempt(); }
+    };
+  }
+  reset(); bindV(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------------- MEERKEUZE ---------------- */
+function prepQ(q){
+  if (q.o[0] === "Waar") return {...q, opts: q.o, ans: q.a};
+  const idx = shuffle(q.o.map((_, i) => i));
+  return {...q, opts: idx.map(i => q.o[i]), ans: idx.indexOf(q.a)};
+}
+function meerkeuze(){
+  const id = "mc|" + H.id + "|" + les;
+  let qs, n, goed, chosen, wrong;
+  function reset(){ qs = shuffle(H.mc.filter(inItem)).slice(0, 15).map(prepQ); n = 0; goed = 0; chosen = null; wrong = []; begin("Meerkeuze", lesNaam(les) || "Alles", les); }
+  function render(){
+    if (n >= qs.length) {
+      const pct = Math.round(goed / qs.length * 100); saveBest(id, pct); endRun(pct);
+      const extra = wrong.length ? `<div class="review">${wrong.map(q => `<div>${esc(q.v)}<br>➜ <b>${esc(q.opts[q.ans])}</b></div>`).join("")}</div>` : "";
+      return resultaat("Meerkeuze", pct, `<p>${goed} van de ${qs.length} juist.</p>` + extra, () => { reset(); bindM(); render(); }, home);
+    }
+    const q = qs[n];
+    const btns = q.opts.map((o, i) => {
+      let cls = "";
+      if (chosen !== null) { if (i === q.ans) cls = "right"; else if (i === chosen) cls = "wrong"; }
+      return `<button class="${cls}" data-act="kies" data-i="${i}" ${chosen !== null ? "disabled" : ""}>${esc(o)}</button>`;
+    }).join("");
+    view(shell("Meerkeuze", lesNaam(les) || "Alles", `<div class="counter"><span>Vraag ${n + 1} van ${qs.length}</span><span>✓ ${goed}</span></div>
+      <div class="bar-prog"><i style="width:${n / qs.length * 100}%"></i></div>
+      <div class="q"><div class="vraag">${esc(q.v)}</div><div class="ans">${btns}</div>
+      ${chosen !== null ? `<div class="uitleg">${chosen === q.ans ? "✓ Juist! " : "✗ Niet juist. "}${esc(q.u)}</div><div class="row"><button class="btn primary" data-act="next">Volgende →</button></div>` : ""}</div>`));
+  }
+  function bindM(){
+    act = {
+      back: home,
+      kies: d => { if (chosen !== null) return; chosen = +d.i; const q = qs[n]; rec("q|" + q.v, q.v, q.opts[q.ans], chosen === q.ans); if (chosen === q.ans) goed++; else wrong.push(q); render(); },
+      next: () => { n++; chosen = null; render(); window.scrollTo(0, 0); },
+      key: e => { if (chosen !== null && e.key === "Enter") { n++; chosen = null; render(); } }
+    };
+  }
+  reset(); bindM(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------------- GATENTEKST ---------------- */
+function gaten(set, back){
+  const parts = set.tekst.split(/\{([^}]+)\}/);
+  const answers = parts.filter((_, i) => i % 2 === 1);
+  let bank, fill, selGap, checked;
+  function reset(){ bank = shuffle(answers.concat(set.extra || [])).map(w => ({w, used:false})); fill = answers.map(() => null); selGap = null; checked = false; begin("Gatentekst", set.titel, set.les); }
+  function render(){
+    let g = 0;
+    const text = parts.map((p, i) => {
+      if (i % 2 === 0) return esc(p);
+      const gi = g++, b = fill[gi];
+      let cls = selGap === gi ? "sel" : "";
+      if (checked) cls = b !== null && bank[b].w.toLowerCase() === answers[gi].toLowerCase() ? "right" : "wrong";
+      return `<button class="gap ${cls}" data-act="gap" data-g="${gi}">${b !== null ? esc(bank[b].w) : "&nbsp;"}</button>`;
+    }).join("");
+    const bankHtml = bank.map((b, i) => `<button class="card-chip ${b.used ? "used" : ""}" data-act="word" data-b="${i}" ${b.used || checked ? "disabled" : ""}>${esc(b.w)}</button>`).join("");
+    const full = fill.every(x => x !== null);
+    let bottom;
+    if (!checked) bottom = `<div class="row"><button class="btn primary" data-act="check" ${full ? "" : "disabled"}>Controleer</button></div>`;
+    else {
+      const goed = fill.filter((b, gi) => bank[b].w.toLowerCase() === answers[gi].toLowerCase()).length;
+      bottom = `<div class="msg ${goed === answers.length ? "good" : "bad"}">${goed} van de ${answers.length} juist.</div>
+        ${goed < answers.length ? `<div class="review">${answers.map((a, gi) => bank[fill[gi]].w.toLowerCase() === a.toLowerCase() ? "" : `<div>Gat ${gi + 1}: niet „${esc(bank[fill[gi]].w)}” maar <b>${esc(a)}</b></div>`).join("")}</div>` : ""}
+        <div class="row"><button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div>`;
+    }
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">Tik op een woord om het in het volgende lege vakje te zetten. Tik op een ingevuld vakje om het woord terug te leggen. Let op: er zijn ${(set.extra || []).length} woorden te veel.</div>
+      <div class="gtext">${text}</div>${checked ? "" : `<div class="bank">${bankHtml}</div>`}${bottom}`));
+  }
+  reset(); render(); window.scrollTo(0, 0);
+  act = {
+    back,
+    word: d => {
+      const b = +d.b; if (bank[b].used) return;
+      let gi = selGap !== null && fill[selGap] === null ? selGap : fill.indexOf(null);
+      if (gi < 0) return;
+      fill[gi] = b; bank[b].used = true; selGap = null; render();
+    },
+    gap: d => {
+      if (checked) return; const gi = +d.g;
+      if (fill[gi] !== null) { bank[fill[gi]].used = false; fill[gi] = null; selGap = gi; }
+      else selGap = selGap === gi ? null : gi;
+      render();
+    },
+    check: () => {
+      checked = true;
+      fill.forEach((b, gi) => rec("g|" + set.id + "|" + gi, `Gatentekst „${set.titel}”, gat ${gi + 1}`, answers[gi], bank[b].w.toLowerCase() === answers[gi].toLowerCase()));
+      const goed = fill.filter((b, gi) => bank[b].w.toLowerCase() === answers[gi].toLowerCase()).length;
+      const pct = Math.round(goed / answers.length * 100);
+      saveBest(set.id, pct); endRun(pct); render();
+    },
+    retry: () => { reset(); render(); }
+  };
+}
+
+/* ---------------- MINI-TOETS ---------------- */
+function genQ(card){
+  const pool = shuffle(H.kaarten.filter(c => c.t === card.t && c !== card && c.a !== card.a && c.v !== card.v)).slice(0, 3);
+  let v, juist, fout;
+  if (card.t === "datum") { v = `Wat gebeurde er in ${card.v}?`; juist = card.a; fout = pool.map(c => c.a); }
+  else if (card.t === "persoon") { v = `Wie was dit? „${card.a}”`; juist = card.v; fout = pool.map(c => c.v); }
+  else if (Math.random() < .5) { v = `Wat betekent „${card.v}”?`; juist = card.a; fout = pool.map(c => c.a); }
+  else { v = `Welk begrip past bij: „${card.a}”?`; juist = card.v; fout = pool.map(c => c.v); }
+  return prepQ({v, o:[juist, ...fout], a:0, u:""});
+}
+function toets(){
+  const id = "toets|" + H.id + "|" + les;
+  let qs, n, antwoorden;
+  function reset(){
+    const mc = shuffle(H.mc.filter(inItem)).slice(0, 4).map(prepQ);
+    const kaart = shuffle(H.kaarten.filter(inItem)).slice(0, 10 - mc.length).map(genQ);
+    qs = shuffle(mc.concat(kaart)); n = 0; antwoorden = [];
+    begin("Mini-toets", lesNaam(les) || "Alles", les);
+  }
+  function render(){
+    if (n >= qs.length) {
+      const goed = qs.filter((q, i) => antwoorden[i] === q.ans).length, pct = Math.round(goed / qs.length * 100);
+      saveBest(id, pct); endRun(pct);
+      const wrong = qs.map((q, i) => antwoorden[i] === q.ans ? "" : `<div>${esc(q.v)}<br>Jij: ${esc(q.opts[antwoorden[i]])}<br>➜ <b>${esc(q.opts[q.ans])}</b></div>`).join("");
+      return resultaat("Mini-toets", pct, `<p>${goed} van de ${qs.length} juist.</p>${wrong ? `<div class="review">${wrong}</div>` : ""}`, () => { reset(); bindT(); render(); }, home);
+    }
+    const q = qs[n];
+    view(shell("Mini-toets", (lesNaam(les) || "Alles") + " · de antwoorden zie je op het einde", `<div class="counter"><span>Vraag ${n + 1} van ${qs.length}</span></div>
+      <div class="bar-prog"><i style="width:${n / qs.length * 100}%"></i></div>
+      <div class="q"><div class="vraag">${esc(q.v)}</div><div class="ans">${q.opts.map((o, i) => `<button data-act="kies" data-i="${i}">${esc(o)}</button>`).join("")}</div></div>`));
+  }
+  function bindT(){
+    act = { back: home, kies: d => { const q = qs[n]; antwoorden[n] = +d.i; rec("q|" + q.v, q.v, q.opts[q.ans], +d.i === q.ans); n++; render(); window.scrollTo(0, 0); } };
+  }
+  reset(); bindT(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------------- START (met optionele link #type/id) ---------------- */
+(function start(){
+  const [type, id] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const starters = {sorteer, volgorde, verbind, gaten};
+  if (starters[type]) { for (const HC of HOOFDSTUKKEN) { const s = HC[type].find(x => x.id === id); if (s) { H = HC; return starters[type](s, () => setList(type)); } } return setList(type); }
+  if (type === "kaarten") return kaarten();
+  if (type === "mc") return meerkeuze();
+  if (type === "toets") return toets();
+  home();
+})();
+</script>
+</body>
+</html>
