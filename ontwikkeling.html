@@ -3021,15 +3021,27 @@ function meerkeuze(){
 function gaten(set, back){
   const parts = set.tekst.split(/\{([^}]+)\}/);
   const answers = parts.filter((_, i) => i % 2 === 1);
+  // gaten die alleen door "," / "en" / "of" gescheiden zijn, vormen een opsomming: de volgorde maakt dan niet uit
+  const groups = [];
+  answers.forEach((_, gi) => { if (gi && !set.vast && /^\s*(,|en|of|,\s*en|,\s*of)\s*$/.test(parts[2 * gi])) groups[groups.length - 1].push(gi); else groups.push([gi]); });
   let bank, fill, selGap, checked;
   function reset(){ bank = shuffle(answers.concat(set.extra || [])).map(w => ({w, used:false})); fill = answers.map(() => null); selGap = null; checked = false; begin("Gatentekst", set.titel, set.les); }
+  function judge(){
+    const ok = [], exp = [];
+    groups.forEach(g => {
+      const rest = g.map(i => answers[i]);
+      g.forEach(i => { const w = fill[i] === null ? null : bank[fill[i]].w.toLowerCase(); const j = rest.findIndex(a => a.toLowerCase() === w); ok[i] = j >= 0; if (j >= 0) { exp[i] = rest[j]; rest.splice(j, 1); } });
+      g.forEach(i => { if (!ok[i]) exp[i] = rest.shift(); });
+    });
+    return {ok, exp};
+  }
   function render(){
-    let g = 0;
+    let g = 0; const J = judge();
     const text = parts.map((p, i) => {
       if (i % 2 === 0) return esc(p);
       const gi = g++, b = fill[gi];
       let cls = selGap === gi ? "sel" : "";
-      if (checked) cls = b !== null && bank[b].w.toLowerCase() === answers[gi].toLowerCase() ? "right" : "wrong";
+      if (checked) cls = J.ok[gi] ? "right" : "wrong";
       return `<button class="gap ${cls}" data-act="gap" data-g="${gi}">${b !== null ? esc(bank[b].w) : "&nbsp;"}</button>`;
     }).join("");
     const bankHtml = bank.map((b, i) => `<button class="card-chip ${b.used ? "used" : ""}" data-act="word" data-b="${i}" ${b.used || checked ? "disabled" : ""}>${esc(b.w)}</button>`).join("");
@@ -3037,12 +3049,12 @@ function gaten(set, back){
     let bottom;
     if (!checked) bottom = `<div class="row"><button class="btn primary" data-act="check" ${full ? "" : "disabled"}>Controleer</button></div>`;
     else {
-      const goed = fill.filter((b, gi) => bank[b].w.toLowerCase() === answers[gi].toLowerCase()).length;
+      const goed = J.ok.filter(Boolean).length;
       bottom = `<div class="msg ${goed === answers.length ? "good" : "bad"}">${goed} van de ${answers.length} juist.</div>
-        ${goed < answers.length ? `<div class="review">${answers.map((a, gi) => bank[fill[gi]].w.toLowerCase() === a.toLowerCase() ? "" : `<div>Gat ${gi + 1}: niet „${esc(bank[fill[gi]].w)}” maar <b>${esc(a)}</b></div>`).join("")}</div>` : ""}
+        ${goed < answers.length ? `<div class="review">${answers.map((a, gi) => J.ok[gi] ? "" : `<div>Gat ${gi + 1}: niet „${esc(bank[fill[gi]].w)}” maar <b>${esc(J.exp[gi])}</b></div>`).join("")}</div>` : ""}
         <div class="row"><button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div>`;
     }
-    view(shell(set.titel, lesNaam(set.les), `<div class="task">Tik op een woord om het in het volgende lege vakje te zetten. Tik op een ingevuld vakje om het woord terug te leggen. Let op: er zijn ${(set.extra || []).length} woorden te veel.</div>
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">Tik op een woord om het in het volgende lege vakje te zetten. Tik op een ingevuld vakje om het woord terug te leggen. Let op: er zijn ${(set.extra || []).length} woorden te veel.${groups.some(g => g.length > 1) ? " Bij een opsomming mag je de woorden in eender welke volgorde zetten." : ""}</div>
       <div class="gtext">${text}</div>${checked ? "" : `<div class="bank">${bankHtml}</div>`}${bottom}`));
   }
   reset(); render(); window.scrollTo(0, 0);
@@ -3061,9 +3073,9 @@ function gaten(set, back){
       render();
     },
     check: () => {
-      checked = true;
-      fill.forEach((b, gi) => rec("g|" + set.id + "|" + gi, `Gatentekst „${set.titel}”, gat ${gi + 1}`, answers[gi], bank[b].w.toLowerCase() === answers[gi].toLowerCase()));
-      const goed = fill.filter((b, gi) => bank[b].w.toLowerCase() === answers[gi].toLowerCase()).length;
+      checked = true; const J = judge();
+      fill.forEach((b, gi) => rec("g|" + set.id + "|" + gi, `Gatentekst „${set.titel}”, gat ${gi + 1}`, J.exp[gi], J.ok[gi]));
+      const goed = J.ok.filter(Boolean).length;
       const pct = Math.round(goed / answers.length * 100);
       saveBest(set.id, pct); endRun(pct); render();
     },
